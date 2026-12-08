@@ -83,7 +83,7 @@ const cvId: CvData = {
   portfolio: 'qulbi-portfolio.vercel.app',
   portfolioUrl: 'https://qulbi-portfolio.vercel.app/',
   drivePdfUrl:
-    'https://drive.google.com/file/d/1UhdBwjxzVZtU4qiVq-Q0djXvS46cPrQr/view?usp=sharing',
+    'https://drive.google.com/file/d/1tqe07SQL3r1nbEI7wyt5MoyFdGjOkv-q/view?usp=sharing',
   headlines: {
     combined:
       'Software Quality Assurance | Frontend Developer | UI/UX Designer',
@@ -337,7 +337,7 @@ const cvId: CvData = {
 const cvEn: CvData = {
   ...cvId,
   drivePdfUrl:
-    'https://drive.google.com/file/d/196LU47QA2WYuW9Pqre8z9oi0vZLOzVeM/view?usp=sharing',
+    'https://drive.google.com/file/d/1EZqWiP9PB6wh4G09il5a_6h27YZPXHai/view?usp=sharing',
   headlines: {
     combined:
       'Software Quality Assurance | Frontend Developer | UI/UX Designer',
