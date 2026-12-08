@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { Code2, ShieldCheck } from 'lucide-react'
+import { Code2, Palette, ShieldCheck } from 'lucide-react'
 
 export function Skills() {
   const { ref, isVisible } = useScrollAnimation()
@@ -12,6 +12,7 @@ export function Skills() {
   const categoryIcons: Record<string, React.ReactNode> = {
     frontend: <Code2 className="w-5 h-5 text-primary" />,
     qa: <ShieldCheck className="w-5 h-5 text-primary" />,
+    uiux: <Palette className="w-5 h-5 text-primary" />,
   }
 
   return (
@@ -49,8 +50,8 @@ export function Skills() {
             </p>
           </div>
 
-          {/* 2 Primary Skill Categories: Frontend Development & Quality Assurance */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Skill Categories: Frontend Development, Quality Assurance & UI/UX Design */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {t.skills.categories.map((category) => (
               <div
                 key={category.id}

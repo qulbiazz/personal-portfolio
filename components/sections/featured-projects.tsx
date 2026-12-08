@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { getFrontendProjects } from '@/lib/projects-data'
+import { getFrontendProjects, getUIUXProjects } from '@/lib/projects-data'
 import { getQAProjects } from '@/lib/qa-data'
 import {
   ArrowRight,
@@ -14,14 +14,15 @@ import {
   ExternalLink,
   FolderGit2,
   Globe,
+  Palette,
   ShieldCheck,
 } from 'lucide-react'
 
-type FilterCategory = 'all' | 'frontend' | 'qa'
+type FilterCategory = 'all' | 'frontend' | 'qa' | 'uiux'
 
 interface CardItem {
   slug: string
-  group: 'frontend' | 'qa'
+  group: 'frontend' | 'qa' | 'uiux'
   order: string
   categoryLabel: string
   title: string
@@ -66,7 +67,18 @@ export function FeaturedProjects() {
     statusBadge: p.statusBadge,
   }))
 
-  const allItems: CardItem[] = [...frontendItems, ...qaItems]
+  const uiuxItems: CardItem[] = getUIUXProjects(language).map((p) => ({
+    slug: p.slug,
+    group: 'uiux',
+    order: p.order,
+    categoryLabel: t.projectsSection.filters.uiux,
+    title: p.title,
+    description: p.tagline,
+    thumbnail: p.thumbnail,
+    tags: p.tags.slice(0, 4),
+  }))
+
+  const allItems: CardItem[] = [...frontendItems, ...qaItems, ...uiuxItems]
   const visibleItems =
     filter === 'all'
       ? allItems
@@ -76,6 +88,7 @@ export function FeaturedProjects() {
     { id: 'all', label: t.projectsSection.filters.all, count: allItems.length },
     { id: 'frontend', label: t.projectsSection.filters.frontend, count: frontendItems.length },
     { id: 'qa', label: t.projectsSection.filters.qa, count: qaItems.length },
+    { id: 'uiux', label: t.projectsSection.filters.uiux, count: uiuxItems.length },
   ]
 
   return (
@@ -177,13 +190,17 @@ export function FeaturedProjects() {
                         className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full backdrop-blur-md border ${
                           item.group === 'frontend'
                             ? 'bg-background/90 text-foreground border-border'
-                            : 'bg-primary/90 text-primary-foreground border-primary'
+                            : item.group === 'qa'
+                            ? 'bg-primary/90 text-primary-foreground border-primary'
+                            : 'bg-card/90 text-primary border-primary/40'
                         }`}
                       >
                         {item.group === 'frontend' ? (
                           <Code2 className="w-3 h-3" />
-                        ) : (
+                        ) : item.group === 'qa' ? (
                           <ShieldCheck className="w-3 h-3" />
+                        ) : (
+                          <Palette className="w-3 h-3" />
                         )}
                         <span>{item.categoryLabel}</span>
                       </span>

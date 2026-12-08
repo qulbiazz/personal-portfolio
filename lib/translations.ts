@@ -14,7 +14,7 @@ export const translations = {
       eyebrow: 'TERBUKA UNTUK MAGANG FRONTEND DEVELOPER & QA · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
       title: 'Frontend Developer & QA Enthusiast',
-      subtitle: 'Mahasiswa Teknik Informatika | ReactJS | Web Development | Software Testing',
+      subtitle: 'Mahasiswa Teknik Informatika | ReactJS | UI/UX Design | Software Testing',
       statement:
         'Membangun aplikasi web yang ramah pengguna dan memastikan kualitas perangkat lunak melalui pengujian yang terstruktur.',
       exploreCta: 'Jelajahi Proyek',
@@ -28,7 +28,7 @@ export const translations = {
       badgeValue: 'Frontend Dev & Software QA',
       highlights: [
         { label: 'Pendidikan', value: 'D-IV Teknik Informatika · Sem 6' },
-        { label: 'Frontend', value: 'ReactJS, Next.js & Tailwind CSS' },
+        { label: 'Frontend & UI/UX', value: 'ReactJS, Next.js, Tailwind & Figma' },
         { label: 'Quality Assurance', value: 'Manual Testing & Playwright E2E' },
       ],
     },
@@ -83,7 +83,7 @@ export const translations = {
       title: 'Keahlian',
       titleAccent: 'Teknis',
       subtitle:
-        'Dua bidang keahlian utama yang saling melengkapi — hanya menampilkan keterampilan yang didukung pengalaman proyek dan studi aktual tanpa persentase buatan.',
+        'Kompetensi utama di bidang Frontend Development, Quality Assurance, dan UI/UX Design — hanya menampilkan keterampilan yang didukung pengalaman proyek dan studi aktual tanpa persentase buatan.',
       categories: [
         {
           id: 'frontend',
@@ -122,6 +122,21 @@ export const translations = {
             'Postman',
           ],
         },
+        {
+          id: 'uiux',
+          title: 'UI/UX Design',
+          description:
+            'Perancangan alur pengguna, wireframing, prototyping interaktif di Figma, serta evaluasi kegunaan aplikasi.',
+          items: [
+            'Design Thinking',
+            'Wireframing',
+            'Interactive Prototyping',
+            'User Flow Mapping',
+            'Design System',
+            'Usability Evaluation',
+            'Figma',
+          ],
+        },
       ],
     },
     projectsSection: {
@@ -129,11 +144,12 @@ export const translations = {
       title: 'Proyek',
       titleAccent: 'Unggulan',
       subtitle:
-        'Pilih kategori untuk meninjau proyek Frontend Development (kode sumber aktual) maupun Software Testing & QA (laporan uji & studi kasus).',
+        'Pilih kategori untuk meninjau proyek Frontend Development, Software Testing & QA, maupun UI/UX Design yang didukung kode sumber dan dokumentasi nyata.',
       filters: {
         all: 'Semua Proyek',
         frontend: 'Frontend Development',
         qa: 'Software Testing & QA',
+        uiux: 'UI/UX Design',
       },
       viewDetails: 'Lihat Detail Proyek',
       viewRepo: 'GitHub',
@@ -367,7 +383,7 @@ export const translations = {
       eyebrow: 'TARGETING FRONTEND DEVELOPER & QA INTERNSHIP · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
       title: 'Frontend Developer & QA Enthusiast',
-      subtitle: 'Informatics Engineering Student | ReactJS | Web Development | Software Testing',
+      subtitle: 'Informatics Engineering Student | ReactJS | UI/UX Design | Software Testing',
       statement:
         'Building user-friendly web applications and ensuring software quality through structured testing.',
       exploreCta: 'Explore Projects',
@@ -381,7 +397,7 @@ export const translations = {
       badgeValue: 'Frontend Dev & Software QA',
       highlights: [
         { label: 'Education', value: 'D-IV Informatics · 6th Semester' },
-        { label: 'Frontend', value: 'ReactJS, Next.js & Tailwind CSS' },
+        { label: 'Frontend & UI/UX', value: 'ReactJS, Next.js, Tailwind & Figma' },
         { label: 'Quality Assurance', value: 'Manual Testing & Playwright E2E' },
       ],
     },
@@ -436,7 +452,7 @@ export const translations = {
       title: 'Technical',
       titleAccent: 'Skills',
       subtitle:
-        'Organized into two complementary tracks — displaying only skills backed by actual project and coursework experience, with zero fabricated percentages.',
+        'Core skills across Frontend Development, Quality Assurance, and UI/UX Design — displaying only skills backed by actual project and coursework experience, with zero fabricated percentages.',
       categories: [
         {
           id: 'frontend',
@@ -475,6 +491,21 @@ export const translations = {
             'Postman',
           ],
         },
+        {
+          id: 'uiux',
+          title: 'UI/UX Design',
+          description:
+            'User-flow architecture, wireframing, interactive Figma prototyping, and usability evaluation from the end-user perspective.',
+          items: [
+            'Design Thinking',
+            'Wireframing',
+            'Interactive Prototyping',
+            'User Flow Mapping',
+            'Design System',
+            'Usability Evaluation',
+            'Figma',
+          ],
+        },
       ],
     },
     projectsSection: {
@@ -482,11 +513,12 @@ export const translations = {
       title: 'Featured',
       titleAccent: 'Projects',
       subtitle:
-        'Filter between Frontend Development implementations and Software Testing & QA case studies backed by real repositories and test reports.',
+        'Filter across Frontend Development implementations, Software Testing & QA case studies, and UI/UX Design projects backed by real repositories and documentation.',
       filters: {
         all: 'All Projects',
         frontend: 'Frontend Development',
         qa: 'Software Testing & QA',
+        uiux: 'UI/UX Design',
       },
       viewDetails: 'View Project Details',
       viewRepo: 'GitHub',

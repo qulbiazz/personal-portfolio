@@ -4,9 +4,14 @@ import { Navbar } from '@/components/sections/navbar'
 import { Footer } from '@/components/sections/footer'
 import { QAProjectDetail } from '@/components/qa/qa-project-detail'
 import { FrontendProjectDetail } from '@/components/projects/frontend-project-detail'
+import { UIUXProjectDetail } from '@/components/projects/uiux-project-detail'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { getQAProjects } from '@/lib/qa-data'
-import { getFrontendProjects, getProjectBySlug } from '@/lib/projects-data'
+import {
+  getFrontendProjects,
+  getUIUXProjects,
+  getProjectBySlug,
+} from '@/lib/projects-data'
 
 export function ProjectPageClient({ slug }: { slug: string }) {
   const { language } = usePortfolioContext()
@@ -23,11 +28,17 @@ export function ProjectPageClient({ slug }: { slug: string }) {
           language={language}
           siblingProjects={getFrontendProjects(language).filter((p) => p.slug !== slug)}
         />
-      ) : (
+      ) : project.kind === 'qa' ? (
         <QAProjectDetail
           project={project.data}
           language={language}
           siblingProjects={getQAProjects(language).filter((p) => p.slug !== slug)}
+        />
+      ) : (
+        <UIUXProjectDetail
+          project={project.data}
+          language={language}
+          siblingProjects={getUIUXProjects(language).filter((p) => p.slug !== slug)}
         />
       )}
       <Footer />

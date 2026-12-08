@@ -280,14 +280,343 @@ export function getFrontendProjectBySlug(
   return getFrontendProjects(lang).find((p) => p.slug === slug)
 }
 
+export interface UIUXProject {
+  slug: string
+  order: string
+  title: string
+  tagline: string
+  category: 'UI/UX Design'
+  role: string
+  thumbnail: string
+  description: string
+  features: string[]
+  designThinking: {
+    empathize: string
+    define: string
+    ideate: string
+    prototype: string
+    test: string
+  }
+  userFlow: string[]
+  wireframe: string
+  tags: string[]
+}
+
+const uiuxProjectsEn: UIUXProject[] = [
+  {
+    slug: 'get-project-uiux',
+    order: 'UI/UX 01',
+    title: 'GET Project',
+    tagline:
+      'Web-based collaborative project management platform designed with Design Thinking, modular Kanban wireframes, and accessible UI systems.',
+    category: 'UI/UX Design',
+    role: 'UI/UX Engineer',
+    thumbnail: '/doc-project/get-project.png',
+    description:
+      'Web-based collaborative project management platform. Served as UI/UX Engineer applying Design Thinking to design intuitive user flows, modular wireframes, and modern interfaces.',
+    features: [
+      'End-to-end Design Thinking approach addressing remote team sprint friction.',
+      'Modular Kanban board with drag-and-drop task workflow and real-time status cues.',
+      'Comprehensive design system with atomic components, typography scale, and accessible contrast.',
+    ],
+    designThinking: {
+      empathize:
+        'Conducted interviews and user observations with student developers regarding common frictions in tracking collaborative sprint deliverables.',
+      define:
+        'Identified core pain points: overly complex existing management interfaces and lack of intuitive sprint progress visualization.',
+      ideate:
+        'Brainstormed a streamlined Kanban board solution featuring role-based task delegation and clear deadline visual cues.',
+      prototype:
+        'Constructed low-fidelity sketches into a high-fidelity interactive Figma prototype featuring intuitive drag-and-drop task movements.',
+      test:
+        'Executed cognitive walkthrough usability tests to ensure team members could create, assign, and update task statuses without confusion.',
+    },
+    userFlow: [
+      'User Authentication & Login',
+      'Navigate to Project Overview Dashboard & Team Workspace',
+      'Create or Select Task on the Kanban Board (To-Do, In Progress, Done)',
+      'Assign Team Members, Priorities, and Target Deadlines',
+      'Update Task Status & Review Real-time Progress',
+    ],
+    wireframe:
+      'Began with Low-Fidelity (Lo-Fi) wireframes to establish sidebar navigation hierarchy and a responsive 3-column board grid. Translated into clean High-Fidelity (Hi-Fi) mockups with modern typography scales and intuitive status indicator contrast.',
+    tags: ['UI/UX', 'Figma', 'Web Design', 'Design System'],
+  },
+  {
+    slug: 'sims-sman-1-dampit-uiux',
+    order: 'UI/UX 02',
+    title: 'SIMS SMAN 1 Dampit',
+    tagline:
+      'School management information system UI/UX featuring multi-role academic workflows, grade entry forms, and dashboard wireframes.',
+    category: 'UI/UX Design',
+    role: 'UI/UX Engineer',
+    thumbnail: '/doc-project/sims-dampit.png',
+    description:
+      'School management information system. Served as UI/UX Engineer designing structured academic user flows, dashboard wireframes, and user-friendly layouts.',
+    features: [
+      'Role-based academic data workflows customized for teachers, administrative staff, and students.',
+      'Quick-access grade entry modules and automated student attendance tracking.',
+      'Clean dashboard interface optimized for desktop and tablet school workstations.',
+    ],
+    designThinking: {
+      empathize:
+        'Observed administrative workflows of teachers, administrative staff, and parents handling grades and attendance records.',
+      define:
+        'Defined key issues: manual spreadsheet entries were error-prone, grade searching was tedious, and interfaces lacked standardization.',
+      ideate:
+        'Designed a multi-role information architecture (Admin, Teacher, Student) featuring summary dashboards and easily filterable data tables.',
+      prototype:
+        'Developed wireframes and interactive high-fidelity prototypes in Figma optimized for school laptops and tablet devices.',
+      test:
+        'Conducted user evaluation sessions with teachers to test bulk grade submission and automated report card export workflows.',
+    },
+    userFlow: [
+      'Role-Based Portal Login (Admin / Teacher / Student)',
+      'Access Main Dashboard (Class Statistics & Academic Schedule)',
+      'Select Management Module (Attendance, Grade Entry, Student Records)',
+      'Enter or Update Academic Records with Auto-Validation',
+      'Export and Download Digital Report Summaries',
+    ],
+    wireframe:
+      'Constructed modular wireframes emphasizing data table readability, intuitive pagination, and accessible form layouts designed to prevent input fatigue and errors.',
+    tags: ['UI/UX', 'Figma', 'Dashboard', 'System Design'],
+  },
+  {
+    slug: 'flexwork-uiux',
+    order: 'UI/UX 03',
+    title: 'FlexWork',
+    tagline:
+      'Mobile job search app UI/UX crafted around one-handed thumb ergonomics, 1-Tap Quick Apply, and application status tracking.',
+    category: 'UI/UX Design',
+    role: 'UI/UX Engineer',
+    thumbnail: '/doc-project/flexwork-app.png',
+    description:
+      'Job search mobile app connecting professionals with opportunities. Served as UI/UX Engineer designing mobile user journeys, ergonomics wireframes, and scalable design systems.',
+    features: [
+      '1-Tap Quick Apply workflow allowing instant submissions with pre-saved profiles.',
+      'Dynamic smart filtering by location, salary range, job type, and skill taxonomy.',
+      'Interactive application tracking pipeline providing real-time hiring stage feedback.',
+    ],
+    designThinking: {
+      empathize:
+        'Researched young professionals and freelancers to understand frictions when applying for vacancies on mobile devices.',
+      define:
+        'Pinpointed core pain points: overly tedious mobile application forms, inaccurate vacancy filters, and total lack of application progress tracking.',
+      ideate:
+        'Formulated 1-Tap Quick Apply, smart skill/location-based filters, and a real-time visual application tracking pipeline.',
+      prototype:
+        'Created mobile wireframes and interactive Figma prototypes structured around one-handed ergonomics and clear job opportunity cards.',
+      test:
+        "Ran task-based usability testing ('Search UI Designer role and submit application in under 3 steps') to validate user journey efficiency.",
+    },
+    userFlow: [
+      'Onboarding & Career Interest / Skill Preferences Setup',
+      'Browse Job Opportunities with Smart Filtering & Search',
+      'View Job Details, Role Requirements, & Company Culture',
+      'Submit Application via 1-Tap Apply Using Saved Profile',
+      'Track Live Application Status (Applied, In Review, Interview)',
+    ],
+    wireframe:
+      'Structured screen-by-screen mobile wireframes focusing on thumb-zone ergonomics, bottom tab navigation, high-contrast role badges, and clean card spacing.',
+    tags: ['UI/UX', 'Mobile Design', 'Figma', 'Prototyping'],
+  },
+  {
+    slug: 'healthyease-uiux',
+    order: 'UI/UX 04',
+    title: 'HealthyEase',
+    tagline:
+      'Fitness monitoring and health tracking mobile UI/UX featuring daily activity rings and 1-tap quick logging.',
+    category: 'UI/UX Design',
+    role: 'UI/UX Engineer',
+    thumbnail: '/doc-project/healthyease-app.png',
+    description:
+      'Fitness monitoring and health tracking application. Served as UI/UX Engineer designing engaging metric visual flows, mobile wireframes, and vibrant interfaces.',
+    features: [
+      'Intuitive daily activity rings visualizing workout goals, steps, and calorie burn.',
+      '1-Tap quick-log tools for hydration, nutrition, and workout duration.',
+      'Gamified milestones and visual progress trend analytics.',
+    ],
+    designThinking: {
+      empathize:
+        'Explored beginner workout habits and identified why users frequently abandon health tracking tools due to tedious data logging.',
+      define:
+        'Defined problem: Users require instant visual milestone feedback rather than manual multi-field numeric input.',
+      ideate:
+        'Ideated visual activity rings, 1-tap hydration and meal logging, and motivational milestone achievements.',
+      prototype:
+        'Built digital wireframes and interactive prototypes in Figma with vibrant color palettes, dynamic metric charts, and micro-animations.',
+      test:
+        'Conducted usability sessions with 5 users to ensure logging workout routines and water intake took less than 20 seconds.',
+    },
+    userFlow: [
+      'Configure Fitness Goals & Physical Profile Setup',
+      'Monitor Daily Activity Rings & Health Dashboard',
+      'Log Exercise Session or Water/Calorie Intake via Quick-Log',
+      'Launch Interactive Workout Session Timer',
+      'Review Daily Achievement Badges & Weekly Trend Charts',
+    ],
+    wireframe:
+      'Crafted widget-oriented mobile wireframes featuring visual metric cards, water intake progress rings, and easily reachable floating action buttons for quick logging.',
+    tags: ['UI/UX', 'Mobile Design', 'Figma', 'Health Tech'],
+  },
+]
+
+const uiuxProjectsId: UIUXProject[] = [
+  {
+    ...uiuxProjectsEn[0],
+    tagline:
+      'Platform manajemen proyek kolaboratif berbasis web yang dirancang dengan Design Thinking, wireframe Kanban modular, dan design system aksesibel.',
+    description:
+      'Platform manajemen proyek kolaboratif berbasis web. Bertindak sebagai UI/UX Engineer yang menerapkan Design Thinking untuk merancang alur pengguna, wireframe modular, dan antarmuka modern.',
+    features: [
+      'Penerapan metode Design Thinking menyeluruh untuk mengatasi hambatan kolaborasi tim pengembang.',
+      'Kanban board modular dengan alur drag-and-drop intuitif serta indikator status sprint real-time.',
+      'Sistem desain komprehensif mencakup komponen atomik, skala tipografi, dan kontras warna berstandar aksesibilitas.',
+    ],
+    designThinking: {
+      empathize:
+        'Melakukan wawancara dan observasi terhadap rekan mahasiswa dan tim pengembang mengenai kendala kolaborasi proyek digital serta pelacakan tugas yang sering tercecer.',
+      define:
+        'Menemukan pain point utama: antarmuka manajemen proyek yang ada terlalu rumit dan minim visualisasi progres sprint yang intuitif.',
+      ideate:
+        'Mengembangkan solusi Kanban Board interaktif yang minimalis, pembagian tugas berbasis peran, serta visualisasi tenggat waktu yang jelas.',
+      prototype:
+        'Membangun wireframe low-fidelity hingga high-fidelity interactive prototype di Figma yang memuat micro-interactions drag-and-drop antar kolom.',
+      test:
+        'Melakukan usability testing sederhana dengan metode cognitive walkthrough untuk memastikan alur pembuatan dan pemindahan tugas berjalan lancar.',
+    },
+    userFlow: [
+      'Masuk ke akun / Autentikasi Pengguna',
+      'Mengakses Dashboard Ikhtisar Proyek & Workspace Tim',
+      'Membuat atau Memilih Task di Kanban Board (To-Do, In Progress, Done)',
+      'Menetapkan Anggota Tim, Prioritas, & Tenggat Waktu',
+      'Memperbarui Status Progres & Review Hasil Kerja',
+    ],
+    wireframe:
+      'Perancangan diawali dengan wireframe Low-Fidelity (Lo-Fi) untuk menentukan hierarki navigasi sidebar dan grid 3-kolom board, lalu dikembangkan menjadi High-Fidelity (Hi-Fi) dengan kontras status prioritas yang jelas.',
+  },
+  {
+    ...uiuxProjectsEn[1],
+    tagline:
+      'Desain UI/UX sistem informasi manajemen sekolah dengan alur akademik multi-peran, modul input nilai, dan wireframe dashboard.',
+    description:
+      'Sistem informasi manajemen sekolah. Bertindak sebagai UI/UX Engineer yang merancang alur pengguna akademik, wireframe dashboard, dan antarmuka yang ramah pengguna.',
+    features: [
+      'Alur pengelolaan data akademik multi-peran disesuaikan untuk guru, staf tata usaha, dan siswa.',
+      'Modul input nilai cepat dan rekapitulasi presensi siswa otomatis.',
+      'Antarmuka dashboard bersih yang dioptimalkan untuk perangkat laptop dan tablet sekolah.',
+    ],
+    designThinking: {
+      empathize:
+        'Mengamati alur kerja guru, staf tata usaha, dan wali murid dalam pengelolaan data akademik, nilai, dan rekapitulasi presensi harian.',
+      define:
+        'Merumuskan masalah: sistem konvensional rentan salah input, pencarian riwayat nilai memakan waktu lama, dan antarmuka belum terstandarisasi.',
+      ideate:
+        'Merancang arsitektur informasi multi-role (Admin, Guru, Siswa/Wali) dengan dashboard statistik ringkas dan tabel data yang mudah difilter.',
+      prototype:
+        'Merancang wireframe alur input nilai serta prototipe interaktif high-fidelity di Figma yang responsif untuk layar laptop dan tablet sekolah.',
+      test:
+        'Melakukan user testing bersama perwakilan guru untuk menguji kemudahan proses input nilai massal dan pencetakan rekap rapor.',
+    },
+    userFlow: [
+      'Login Terpusat Sesuai Hak Akses (Admin / Guru / Siswa)',
+      'Masuk ke Dashboard Utama (Statistik Kelas & Agenda Akademik)',
+      'Memilih Menu Manajemen (Presensi, Input Nilai, Data Induk Siswa)',
+      'Mengisi atau Mengubah Data Akademik dengan Validasi Otomatis',
+      'Mengunduh Laporan / Rekapitulasi Rapor Digital',
+    ],
+    wireframe:
+      'Merancang wireframe terstruktur yang menitikberatkan pada legibilitas tabel data besar, pagination yang responsif, serta formulir bertingkat untuk meminimalkan kesalahan input.',
+  },
+  {
+    ...uiuxProjectsEn[2],
+    tagline:
+      'UI/UX aplikasi pencarian kerja mobile dengan ergonomi satu tangan, 1-Tap Quick Apply, dan pelacak status lamaran.',
+    description:
+      'Aplikasi pencarian kerja mobile yang menghubungkan para profesional dengan peluang karir. Bertindak sebagai UI/UX Engineer merancang alur mobile, ergonomi wireframe, dan sistem desain konsisten.',
+    features: [
+      'Alur 1-Tap Quick Apply untuk melamar lowongan kerja secara instan menggunakan profil tersimpan.',
+      'Penyaringan cerdas dinamis berdasarkan lokasi, rentang gaji, tipe pekerjaan, dan kategori keahlian.',
+      'Pipeline pelacakan status lamaran interaktif yang memberikan umpan balik proses rekrutmen secara transparan.',
+    ],
+    designThinking: {
+      empathize:
+        'Melakukan riset terhadap pencari kerja muda dan freelancer mengenai kendala melamar kerja lewat ponsel yang sering kali berbelit-belit.',
+      define:
+        'Menemukan pain points utama: formulir lamaran terlalu panjang di mobile, filter lowongan kurang akurat, dan tidak ada pelacakan status lamaran.',
+      ideate:
+        'Menggagas konsep 1-Tap Quick Apply, smart filter berbasis keahlian & lokasi, serta tab pelacak lamaran real-time.',
+      prototype:
+        'Merancang mobile wireframe dan clickable prototype di Figma dengan gestur ramah satu tangan (thumb-friendly zone) serta kartu lowongan informatif.',
+      test:
+        "Menguji prototype dengan skenario tugas: 'Mencari lowongan UI Designer dan mengirim lamaran dalam 3 langkah' untuk mengukur efisiensi alur.",
+    },
+    userFlow: [
+      'Onboarding & Pemilihan Minat Karir / Keahlian',
+      'Jelajah Feed Lowongan dengan Smart Filter & Fitur Pencarian',
+      'Membuka Detail Lowongan, Deskripsi Pekerjaan, & Profil Perusahaan',
+      'Mengajukan Lamaran Instan (1-Tap Apply) dengan Profil Terverifikasi',
+      'Memantau Status Proses Lamaran (Terkirim, Ditinjau, Wawancara)',
+    ],
+    wireframe:
+      'Penyusunan wireframe mobile screen-by-screen dengan prinsip ergonomis (bottom navigation bar, thumb-zone, dan visual hierarchy yang jelas).',
+  },
+  {
+    ...uiuxProjectsEn[3],
+    tagline:
+      'UI/UX aplikasi pemantauan kebugaran dan kesehatan mobile dengan cincin aktivitas harian serta quick-log 1 sentuhan.',
+    description:
+      'Aplikasi pemantauan kebugaran dan pelacak kesehatan. Bertindak sebagai UI/UX Engineer merancang alur visual metrik kesehatan, mobile wireframe, dan antarmuka yang memotivasi.',
+    features: [
+      'Cincin aktivitas harian intuitif yang memvisualisasikan target olahraga, langkah, dan pembakaran kalori.',
+      'Alur pencatatan instan (Quick-Log) 1-sentuhan untuk asupan air, nutrisi harian, dan durasi latihan fisik.',
+      'Pencapaian target harian berbasis gamifikasi dengan grafik tren kesehatan yang mudah dipahami.',
+    ],
+    designThinking: {
+      empathize:
+        'Mempelajari kebiasaan pengguna pemula yang ingin memulai gaya hidup sehat namun sering berhenti karena aplikasi pencatat olahraga terlalu rumit.',
+      define:
+        'Problem statement: Pengguna membutuhkan visualisasi progres instan tanpa harus mengetik manual data metrik kesehatan yang rumit setiap hari.',
+      ideate:
+        'Merancang cincin progres harian (Activity Rings), quick-log makanan & hidrasi 1-sentuhan, serta target harian berbasis gamifikasi.',
+      prototype:
+        'Membangun wireframe digital dan prototipe interaktif di Figma dengan palet warna energik, grafik metrik interaktif, dan animasi mikro.',
+      test:
+        'Melakukan pengujian prototype dengan 5 partisipan untuk memverifikasi pencatatan air dan latihan dapat selesai dalam waktu kurang dari 20 detik.',
+    },
+    userFlow: [
+      'Menentukan Sasaran Kebugaran & Profil Fisik Pengguna',
+      'Memantau Cincin Aktivitas Harian di Dashboard Utama',
+      'Mencatat Latihan Olahraga atau Asupan Air / Kalori (Quick Log)',
+      'Memulai Timer Sesi Latihan Interaktif',
+      'Melihat Rekap Pencapaian Harian & Grafik Kemajuan Mingguan',
+    ],
+    wireframe:
+      'Merancang wireframe berorientasi widget metrik visual: kartu data target harian, grafik hidrasi, dan tombol logging mengambang yang mudah dijangkau jempol.',
+  },
+]
+
+export function getUIUXProjects(lang: Language): UIUXProject[] {
+  return lang === 'id' ? uiuxProjectsId : uiuxProjectsEn
+}
+
+export function getUIUXProjectBySlug(
+  slug: string,
+  lang: Language
+): UIUXProject | undefined {
+  return getUIUXProjects(lang).find((p) => p.slug === slug)
+}
+
 export type UnifiedProject =
   | { kind: 'frontend'; data: FrontendProject }
   | { kind: 'qa'; data: QAProject }
+  | { kind: 'uiux'; data: UIUXProject }
 
 export function getAllProjectSlugs(): string[] {
   return [
     ...frontendProjectsEn.map((p) => p.slug),
     ...getQAProjects('en').map((p) => p.slug),
+    ...uiuxProjectsEn.map((p) => p.slug),
   ]
 }
 
@@ -300,6 +629,9 @@ export function getProjectBySlug(
 
   const qa = getQAProjectBySlug(slug, lang)
   if (qa) return { kind: 'qa', data: qa }
+
+  const ux = getUIUXProjectBySlug(slug, lang)
+  if (ux) return { kind: 'uiux', data: ux }
 
   return undefined
 }
