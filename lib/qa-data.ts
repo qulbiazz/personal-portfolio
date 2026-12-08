@@ -355,6 +355,7 @@ test.describe('Testing Website SIAKAD Polinema', () => {
     tools: ['Postman', 'REST API', 'JSON Schema', 'HTTP Status Validation'],
     statusBadge: 'TODO · Placeholder (Pending Execution Evidence)',
     isPlaceholder: true,
+    thumbnail: '/qa-evidence/api-testing-concept.jpg',
     overview:
       'TODO: No executed Postman test collection or Newman execution report is published in the workspace yet. This section serves as a structured placeholder demonstrating how REST API verification (HTTP methods, request/response payloads, status code assertions, and positive/negative cases) will be documented once the Postman collection is finalized and executed.',
     objectives: [
@@ -885,8 +886,15 @@ const qaProjectsId: QAProject[] = [
       'Template dokumentasi pengujian REST API menggunakan Postman — ditandai sebagai placeholder terencana hingga koleksi dan hasil eksekusi tersedia.',
     category: 'API Testing (Postman) · Placeholder TODO',
     statusBadge: 'TODO · Placeholder (Menunggu Bukti Eksekusi)',
+    thumbnail: '/qa-evidence/api-testing-concept.jpg',
     overview:
       'TODO: Belum ada koleksi pengujian Postman atau laporan eksekusi Newman di workspace saat ini. Bagian ini berfungsi sebagai placeholder terstruktur untuk memetakan rencana pengujian REST API (metode HTTP, payload request/response, validasi status code, dan skenario positif/negatif) tanpa mengarang hasil eksekusi.',
+    objectives: [
+      'Memvalidasi perilaku metode HTTP pada endpoint CRUD dan autentikasi (GET, POST, PUT/PATCH, DELETE).',
+      'Memverifikasi status code respons (200, 201, 400, 401, 404, 422) serta struktur payload JSON terhadap kontrak API.',
+      'Menjalankan skenario pengujian positif (payload & token valid) dan negatif (field kosong, tipe data salah, akses tanpa izin).',
+      '[TODO] Melampirkan koleksi Postman JSON beserta tangkapan layar hasil eksekusi setelah pengujian dijalankan.',
+    ],
     executionResults: {
       executedAt: 'Belum dijalankan (TODO)',
       commandOrMethod: 'Postman Collection Runner (Direncanakan)',
@@ -970,6 +978,7 @@ const devProjectsEn: DevProject[] = [
     role: 'Full-Stack & ML Integration Team Member',
     period: '2026 · Semester 5',
     category: 'Machine Learning Web App',
+    image: '/doc-project/agelens-overview.jpg',
     repoUrl: 'https://github.com/qulbiazz/AgeLens',
     summary:
       'Face age estimation and child-safe content filtering web application integrating a Next.js 16 frontend, Laravel 13 backend API, and a Python FastAPI ML service using BSIF + LPQ + PCA feature extraction and SVR.',
