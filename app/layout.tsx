@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
-import { CustomCursor } from '@/components/ui/custom-cursor'
 import { PortfolioProvider } from '@/components/ui/portfolio-context'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -18,16 +17,18 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Qulbi Khutsi Azzumi — UI/UX & Graphic Designer',
-  description: 'Portfolio of Qulbi Khutsi Azzumi, a creative UI/UX and Graphic Designer specializing in Figma, Adobe Illustrator, and modern web design.',
+  title: 'Qulbi Khutsi Azzumi — Software Quality Assurance Enthusiast',
+  description:
+    'Portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at State Polytechnic of Malang specializing in Software Quality Assurance, Playwright test automation, functional testing, and web development.',
   generator: 'Next.js',
   icons: {
     icon: '/navbar-logo.png',
     apple: '/navbar-logo.png',
   },
   openGraph: {
-    title: 'Qulbi Khutsi Azzumi — UI/UX & Graphic Designer',
-    description: 'Portfolio of Qulbi Khutsi Azzumi, a creative UI/UX and Graphic Designer.',
+    title: 'Qulbi Khutsi Azzumi — Software Quality Assurance Enthusiast',
+    description:
+      'QA testing portfolio featuring Playwright & TypeScript automated testing, Black Box functional testing, bug reports, and full-stack software development projects.',
     type: 'website',
   },
 }
@@ -44,14 +45,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // suppressHydrationWarning prevents errors from dynamic dark/light class added by PortfolioProvider
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <PortfolioProvider>
-          <CustomCursor />
-          {children}
-        </PortfolioProvider>
+        <PortfolioProvider>{children}</PortfolioProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

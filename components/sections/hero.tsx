@@ -1,105 +1,31 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import Image from 'next/image'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import Image from 'next/image'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCopy, faCheck } from '@fortawesome/free-solid-svg-icons'
+import { ArrowDown, Check, Copy, Download, Mail, ShieldCheck, ExternalLink } from 'lucide-react'
 
 export function Hero() {
-  const { t, language, theme, mounted } = usePortfolioContext()
-  const roles = t.hero.roles
-  const [typedText, setTypedText] = useState('')
-  const [roleIndex, setRoleIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
+  const { t, language } = usePortfolioContext()
   const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault()
-    navigator.clipboard.writeText('qulbiazzumi29@gmail.com')
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(t.hero.email)
     setCopiedEmail(true)
     setTimeout(() => setCopiedEmail(false), 2000)
-  }
-
-  // Reset typewriter when language changes
-  useEffect(() => {
-    setTypedText('')
-    setRoleIndex(0)
-    setIsDeleting(false)
-  }, [language])
-
-  // Typewriter effect
-  useEffect(() => {
-    let timer: NodeJS.Timeout
-    const currentRole = roles[roleIndex]
-    if (!currentRole) return
-
-    const typingSpeed = isDeleting ? 30 : 65
-
-    const handleTyping = () => {
-      if (!isDeleting) {
-        setTypedText(currentRole.slice(0, typedText.length + 1))
-        if (typedText === currentRole) {
-          timer = setTimeout(() => setIsDeleting(true), 2200)
-        } else {
-          timer = setTimeout(handleTyping, typingSpeed)
-        }
-      } else {
-        setTypedText(currentRole.slice(0, typedText.length - 1))
-        if (typedText === '') {
-          setIsDeleting(false)
-          setRoleIndex((prev) => (prev + 1) % roles.length)
-        } else {
-          timer = setTimeout(handleTyping, typingSpeed)
-        }
-      }
-    }
-
-    timer = setTimeout(handleTyping, typingSpeed)
-    return () => clearTimeout(timer)
-  }, [typedText, isDeleting, roleIndex, roles])
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number] },
-    },
   }
 
   return (
     <section
       id="hero"
-      className="min-h-screen relative flex flex-col justify-between pt-24 pb-8 px-4 sm:px-6 bg-background overflow-hidden"
+      className="min-h-screen relative flex flex-col justify-between pt-24 pb-10 px-4 sm:px-6 lg:px-8 bg-background overflow-hidden"
     >
-      {/* Subtle background elements */}
+      {/* Subtle engineering grid background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        {/* Warm glow blob */}
         <div
-          className={`absolute top-[15%] right-[5%] w-[500px] h-[500px] rounded-full blur-[140px] transition-opacity duration-700 ${
-            mounted && theme === 'dark' ? 'opacity-20 bg-orange-500' : 'opacity-10 bg-orange-400'
-          }`}
-        />
-        <div
-          className={`absolute bottom-[10%] left-[0%] w-[400px] h-[400px] rounded-full blur-[120px] transition-opacity duration-700 ${
-            mounted && theme === 'dark' ? 'opacity-15 bg-amber-500' : 'opacity-8 bg-amber-300'
-          }`}
-        />
-
-        {/* Subtle dot grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.4]"
+          className="absolute inset-0 opacity-[0.45]"
           style={{
             backgroundImage: 'radial-gradient(var(--grid-color) 1px, transparent 0)',
             backgroundSize: '28px 28px',
@@ -108,150 +34,165 @@ export function Hero() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-grow flex items-center justify-center w-full max-w-5xl mx-auto">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-center"
-        >
-          {/* Left — Text content */}
-          <div className="md:col-span-7 flex flex-col text-left order-2 md:order-1">
+      <div className="flex-grow flex items-center justify-center w-full max-w-5xl mx-auto relative z-10 py-6">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left — Text Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="lg:col-span-7 flex flex-col text-left order-2 lg:order-1"
+          >
             {/* Eyebrow */}
-            <motion.div variants={itemVariants} className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[2px] bg-primary rounded-full" />
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest">
-                {t.hero.hello}
+            <div className="flex items-center gap-2.5 mb-4">
+              <span className="inline-block w-6 h-[2px] bg-primary rounded-full" />
+              <span className="text-[11px] sm:text-xs font-mono font-semibold text-primary uppercase tracking-widest">
+                {t.hero.eyebrow}
               </span>
-            </motion.div>
+            </div>
 
-            {/* Name - Serif Display */}
-            <motion.h1
-              variants={itemVariants}
-              className="leading-[1.05] tracking-tight mb-4"
+            {/* Name */}
+            <h1
+              className="leading-[1.06] tracking-tight mb-3 text-foreground"
               style={{
                 fontFamily: 'var(--font-instrument-serif)',
-                fontSize: 'clamp(2.8rem, 7vw, 5.5rem)',
+                fontSize: 'clamp(2.5rem, 6.2vw, 4.5rem)',
                 fontWeight: 400,
               }}
             >
-              <span className="text-foreground">Qulbi</span>
-              <br />
-              <span className="text-gradient italic">{language === 'en' ? 'Khutsi Azzumi.' : 'Khutsi Azzumi.'}</span>
-            </motion.h1>
+              {t.hero.name}
+            </h1>
 
-            {/* Typewriter role */}
-            <motion.div variants={itemVariants} className="mb-6 h-10 flex items-center">
-              <p className="text-lg sm:text-xl text-muted-foreground font-medium">
-                {typedText}
-                <span
-                  className="inline-block w-[2px] h-5 bg-primary ml-0.5 align-middle"
-                  style={{ animation: 'blink 1s ease-in-out infinite' }}
-                />
+            {/* Primary QA Title & Subtitle */}
+            <div className="space-y-1.5 mb-5">
+              <p className="text-lg sm:text-xl font-bold text-foreground flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
+                <span>{t.hero.title}</span>
               </p>
-            </motion.div>
+              <p className="text-xs sm:text-sm font-mono text-muted-foreground">
+                {t.hero.subtitle}
+              </p>
+            </div>
 
-            {/* Stats row */}
-            <motion.div
-              variants={itemVariants}
-              className="flex items-center gap-6 sm:gap-8 mb-8 py-4 border-y border-border"
-            >
-              {[
-                { value: '3+', label: language === 'en' ? 'Years Exp.' : 'Tahun Pengalaman' },
-                { value: '15+', label: language === 'en' ? 'Projects' : 'Proyek' },
-                { value: '6+', label: language === 'en' ? 'Company Experience' : 'Pengalaman Perusahaan' },
-              ].map((stat) => (
-                <div key={stat.value} className="text-left">
-                  <p
-                    className="text-2xl sm:text-3xl font-bold text-primary italic leading-none"
-                    style={{ fontFamily: 'var(--font-instrument-serif)' }}
-                  >
-                    {stat.value}
+            {/* Short Professional Introduction */}
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6 max-w-xl">
+              {t.hero.intro}
+            </p>
+
+            {/* Factual Highlights Row */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 py-4 border-y border-border">
+              {t.hero.highlights.map((item) => (
+                <div key={item.label}>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    {item.label}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1 font-medium">{stat.label}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-foreground mt-0.5">
+                    {item.value}
+                  </p>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
-            {/* CTA Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-3 items-start"
-            >
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap gap-3 items-center mb-7">
+              <button
+                type="button"
+                onClick={() => smoothScrollToId('qa-projects')}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-semibold rounded-xl hover:opacity-85 transition-opacity cursor-pointer text-sm shadow-xs"
+              >
+                <span>{t.hero.exploreCta}</span>
+                <ArrowDown className="w-4 h-4" />
+              </button>
+
               <a
                 href={t.hero.cvLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-foreground text-background font-semibold rounded-xl hover:opacity-85 hover:-translate-y-0.5 transition-all cursor-pointer text-sm shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors text-sm shadow-xs"
               >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                {t.hero.viewWork}
+                <Download className="w-4 h-4" />
+                <span>{t.hero.downloadCv}</span>
               </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                title={copiedEmail ? (language === 'en' ? 'Copied to clipboard!' : 'Tersalin ke clipboard!') : (language === 'en' ? 'Click to copy email' : 'Klik untuk menyalin email')}
-                className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3 border border-border rounded-xl text-foreground font-semibold hover:border-primary/50 hover:text-primary hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer text-sm bg-card shadow-sm"
-              >
-                <span>{t.hero.email}</span>
-                <span className="flex items-center justify-center w-5 h-5 rounded-md bg-muted/80 text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors">
-                  {copiedEmail ? (
-                    <FontAwesomeIcon icon={faCheck} className="w-3 h-3 text-emerald-500" />
-                  ) : (
-                    <FontAwesomeIcon icon={faCopy} className="w-3 h-3 transition-transform group-hover:scale-110" />
-                  )}
-                </span>
-                {copiedEmail && (
-                  <span className="absolute -top-8 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-card border border-emerald-500/30 rounded-md shadow-md animate-in fade-in duration-150">
-                    {language === 'en' ? 'Copied!' : 'Tersalin!'}
-                  </span>
-                )}
-              </button>
-            </motion.div>
+            </div>
 
-            {/* Social links row */}
-            <motion.div variants={itemVariants} className="flex items-center gap-5 mt-8 text-sm text-muted-foreground">
-              {[
-                { label: 'Instagram', href: 'https://www.instagram.com/qlbiazzumi/' },
-                { label: 'Dribbble', href: 'https://dribbble.com/qulbi-azzumi' },
-                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/qulbikhutsiazzumi/' },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary hover:-translate-y-0.5 transition-all"
+            {/* GitHub, LinkedIn, and Email Links */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-muted-foreground">
+              <a
+                href={t.hero.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
+                </svg>
+                <span>GitHub</span>
+                <ExternalLink className="w-3 h-3 opacity-60" />
+              </a>
+
+              <a
+                href={t.hero.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
+              >
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  {social.label}
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span>LinkedIn</span>
+                <ExternalLink className="w-3 h-3 opacity-60" />
+              </a>
+
+              <div className="inline-flex items-center gap-1.5">
+                <a
+                  href={`mailto:${t.hero.email}`}
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{t.hero.email}</span>
                 </a>
-              ))}
-            </motion.div>
-          </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={language === 'en' ? 'Copy email address' : 'Salin alamat email'}
+                  title={copiedEmail ? 'Copied!' : 'Copy email'}
+                  className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Right — Portrait */}
-          <div className="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2">
-            <motion.div
-              variants={itemVariants}
-              className="relative"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-            >
-              {/* Decorative frame */}
-              <div
-                className={`absolute -inset-3 rounded-[2rem] border-2 transition-colors ${
-                  mounted && theme === 'dark' ? 'border-white/5' : 'border-black/5'
-                }`}
-              />
-
-              {/* Orange accent corner */}
-              <div className="absolute -top-2 -right-2 w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl opacity-80 blur-sm" />
-              <div className="absolute -bottom-2 -left-2 w-8 h-8 bg-gradient-to-br from-rose-500 to-orange-500 rounded-xl opacity-60 blur-sm" />
-
-              {/* Image */}
-              <div className="relative w-[260px] sm:w-[300px] md:w-[340px] h-[320px] sm:h-[380px] md:h-[430px] rounded-[1.75rem] overflow-hidden shadow-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
+          >
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] border border-border/70 pointer-events-none" />
+              <div className="relative w-[250px] sm:w-[290px] md:w-[320px] h-[310px] sm:h-[360px] md:h-[400px] rounded-[1.5rem] overflow-hidden border border-border bg-muted shadow-lg">
                 <Image
                   src="/profile.png"
                   alt="Qulbi Khutsi Azzumi"
@@ -259,44 +200,34 @@ export function Hero() {
                   className="object-cover object-top"
                   priority
                 />
-                {/* Subtle gradient overlay at bottom */}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
-
-                {/* Floating badge */}
-                <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm rounded-xl px-3 py-2 border border-border shadow-lg"
-                >
-                  <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Currently</p>
-                  <p className="text-sm font-bold text-foreground">
-                    UI/UX & Graphic Designer
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-background/92 backdrop-blur-sm rounded-xl px-3.5 py-2.5 border border-border shadow-md">
+                  <p className="text-[10px] font-mono text-primary font-semibold uppercase tracking-wider">
+                    {t.hero.badgeLabel}
                   </p>
-                </motion.div>
+                  <p className="text-xs sm:text-sm font-bold text-foreground mt-0.5">
+                    {t.hero.badgeValue}
+                  </p>
+                </div>
               </div>
-            </motion.div>
-          </div>
-        </motion.div>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-        className="w-full flex justify-center pb-2 z-10"
-      >
+      <div className="w-full flex justify-center pt-4 z-10">
         <button
+          type="button"
           onClick={() => smoothScrollToId('about')}
-          className="flex flex-col items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer group"
+          className="flex flex-col items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
-          <span className="text-xs font-medium tracking-widest uppercase opacity-60 group-hover:opacity-100 transition-opacity">
-            {language === 'en' ? 'Discover' : 'Temukan'}
+          <span className="text-[11px] font-mono tracking-widest uppercase opacity-70">
+            {language === 'en' ? 'Scroll' : 'Gulir'}
           </span>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
+          <ArrowDown className="w-4 h-4" />
         </button>
-      </motion.div>
+      </div>
     </section>
   )
 }

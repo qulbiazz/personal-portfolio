@@ -1,9 +1,10 @@
 import { Navbar } from '@/components/sections/navbar'
 import { Hero } from '@/components/sections/hero'
 import { About } from '@/components/sections/about'
-import { Experience } from '@/components/sections/experience'
 import { Skills } from '@/components/sections/skills'
+import { QAProjects } from '@/components/sections/qa-projects'
 import { Portfolio } from '@/components/sections/portfolio'
+import { Experience } from '@/components/sections/experience'
 import { Footer } from '@/components/sections/footer'
 
 export default function Page() {
@@ -12,11 +13,11 @@ export default function Page() {
       <Navbar />
       <Hero />
       <About />
-      <Experience />
       <Skills />
+      <QAProjects />
       <Portfolio />
+      <Experience />
       <Footer />
     </main>
   )
 }
-
