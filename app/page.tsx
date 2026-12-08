@@ -4,7 +4,6 @@ import { About } from '@/components/sections/about'
 import { Skills } from '@/components/sections/skills'
 import { FeaturedProjects } from '@/components/sections/featured-projects'
 import { Experience } from '@/components/sections/experience'
-import { Achievements } from '@/components/sections/achievements'
 import { Footer } from '@/components/sections/footer'
 
 export default function Page() {
@@ -16,7 +15,6 @@ export default function Page() {
       <Skills />
       <FeaturedProjects />
       <Experience />
-      <Achievements />
       <Footer />
     </main>
   )

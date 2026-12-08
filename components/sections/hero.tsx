@@ -3,10 +3,9 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { ArrowDown, Check, Copy, FileText, Mail, Code2, ShieldCheck, ExternalLink } from 'lucide-react'
+import { ArrowDown, Check, Copy, Mail, Code2, ShieldCheck, ExternalLink } from 'lucide-react'
 
 export function Hero() {
   const { t, language } = usePortfolioContext()
@@ -108,13 +107,14 @@ export function Hero() {
                 <ArrowDown className="w-4 h-4" />
               </button>
 
-              <Link
-                href="/cv"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors text-sm shadow-xs"
+              <button
+                type="button"
+                onClick={() => smoothScrollToId('contact')}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors cursor-pointer text-sm shadow-xs"
               >
-                <FileText className="w-4 h-4" />
-                <span>{t.hero.viewCv}</span>
-              </Link>
+                <Mail className="w-4 h-4" />
+                <span>{t.nav.cta}</span>
+              </button>
             </div>
 
             {/* GitHub, LinkedIn, and Email Links */}

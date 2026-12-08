@@ -2,9 +2,8 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { Mail, Check, Copy, FileText, ExternalLink, ArrowRight } from 'lucide-react'
+import { Mail, Check, Copy, ExternalLink } from 'lucide-react'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 
 export function Footer() {
@@ -52,8 +51,8 @@ export function Footer() {
             </p>
           </div>
 
-          {/* 4 Contact Action Cards: Email, GitHub, LinkedIn, Download CV */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+          {/* 3 Contact Action Cards: Email, GitHub, LinkedIn */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
             {/* Email Card */}
             <div className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors">
               <a
@@ -139,25 +138,6 @@ export function Footer() {
               </div>
               <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
             </a>
-
-            {/* Interactive CV Card */}
-            <Link
-              href="/cv"
-              className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors group"
-            >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="shrink-0 w-11 h-11 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-primary">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-foreground font-semibold text-sm">{t.footer.cv}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm truncate">
-                    {t.footer.viewCv}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
-            </Link>
           </div>
 
           {/* Divider */}

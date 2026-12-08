@@ -19,13 +19,11 @@ export function Navbar() {
 
   const { language, setLanguage, theme, setTheme, t } = usePortfolioContext()
 
-  const navItems: { label: string; href: string; isRoute?: boolean }[] = [
+  const navItems: { label: string; href: string }[] = [
     { label: t.nav.about, href: 'about' },
     { label: t.nav.skills, href: 'skills' },
     { label: t.nav.projects, href: 'projects' },
     { label: t.nav.experience, href: 'experience' },
-    { label: t.nav.achievements, href: 'achievements' },
-    { label: t.nav.cv, href: '/cv', isRoute: true },
     { label: t.nav.contact, href: 'contact' },
   ]
 
@@ -36,12 +34,7 @@ export function Navbar() {
     restDelta: 0.001,
   })
 
-  const navigateToSection = (id: string, isRoute?: boolean) => {
-    if (isRoute) {
-      router.push(id)
-      setMobileMenuOpen(false)
-      return
-    }
+  const navigateToSection = (id: string) => {
     if (isHome) {
       smoothScrollToId(id)
     } else {
@@ -57,8 +50,6 @@ export function Navbar() {
       if (!isHome) {
         if (pathname.startsWith('/projects/')) {
           setActiveSection('projects')
-        } else if (pathname === '/cv') {
-          setActiveSection('/cv')
         }
         return
       }
@@ -74,7 +65,7 @@ export function Navbar() {
 
     window.addEventListener('scroll', handleScroll)
 
-    const sections = ['about', 'skills', 'projects', 'experience', 'achievements', 'contact']
+    const sections = ['about', 'skills', 'projects', 'experience', 'contact']
     const observers = isHome
       ? sections.map((id) => {
           const el = document.getElementById(id)
@@ -146,7 +137,7 @@ export function Navbar() {
                 <button
                   key={item.href}
                   type="button"
-                  onClick={() => navigateToSection(item.href, item.isRoute)}
+                  onClick={() => navigateToSection(item.href)}
                   className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     activeSection === item.href
                       ? 'text-primary'
@@ -275,7 +266,7 @@ export function Navbar() {
                   <button
                     key={item.href}
                     type="button"
-                    onClick={() => navigateToSection(item.href, item.isRoute)}
+                    onClick={() => navigateToSection(item.href)}
                     className={`text-left px-4 py-3 rounded-xl font-medium transition-colors cursor-pointer ${
                       activeSection === item.href
                         ? 'text-primary bg-primary/5'
