@@ -11,12 +11,12 @@ export const translations = {
       cta: 'Hubungi Saya',
     },
     hero: {
-      eyebrow: 'TERBUKA UNTUK MAGANG FRONTEND DEVELOPER & QA · ECENTRIX, MALANG',
+      eyebrow: 'MAGANG FRONTEND, UI/UX & QA · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
       title: 'Frontend Developer & QA Enthusiast',
-      subtitle: 'Mahasiswa Teknik Informatika | ReactJS | UI/UX Design | Software Testing',
+      subtitle: 'Teknik Informatika · ReactJS · UI/UX Design · Software QA',
       statement:
-        'Membangun aplikasi web yang ramah pengguna dan memastikan kualitas perangkat lunak melalui pengujian yang terstruktur.',
+        'Membangun antarmuka web yang ramah pengguna dan menjaga kualitas aplikasi melalui pengujian terstruktur.',
       exploreCta: 'Jelajahi Proyek',
       downloadCv: 'Unduh CV',
       viewCv: 'Lihat CV (QA & Dev)',
@@ -380,10 +380,10 @@ export const translations = {
       cta: 'Contact Me',
     },
     hero: {
-      eyebrow: 'TARGETING FRONTEND DEVELOPER & QA INTERNSHIP · ECENTRIX, MALANG',
+      eyebrow: 'FRONTEND, UI/UX & QA INTERNSHIP · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
       title: 'Frontend Developer & QA Enthusiast',
-      subtitle: 'Informatics Engineering Student | ReactJS | UI/UX Design | Software Testing',
+      subtitle: 'Informatics Engineering · ReactJS · UI/UX Design · Software QA',
       statement:
         'Building user-friendly web applications and ensuring software quality through structured testing.',
       exploreCta: 'Explore Projects',

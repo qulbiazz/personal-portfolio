@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { Code2, Palette, ShieldCheck } from 'lucide-react'
+import { SkillIcon } from '@/components/ui/skill-icon'
 
 export function Skills() {
   const { ref, isVisible } = useScrollAnimation()
@@ -55,9 +56,9 @@ export function Skills() {
             {t.skills.categories.map((category) => (
               <div
                 key={category.id}
-                className="p-6 sm:p-7 rounded-2xl bg-card border border-border hover:border-primary/35 transition-colors flex flex-col justify-between gap-6 shadow-xs"
+                className="p-6 sm:p-7 rounded-2xl bg-card border border-border hover:border-primary/35 transition-colors flex flex-col gap-5 shadow-xs"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 lg:min-h-[7.25rem]">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                       {categoryIcons[category.id] || <Code2 className="w-5 h-5 text-primary" />}
@@ -75,9 +76,10 @@ export function Skills() {
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-muted/70 text-foreground border border-border hover:border-primary/35 transition-colors"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-muted/70 text-foreground border border-border hover:border-primary/35 transition-colors"
                     >
-                      {item}
+                      <SkillIcon name={item} />
+                      <span>{item}</span>
                     </span>
                   ))}
                 </div>

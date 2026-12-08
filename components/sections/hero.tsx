@@ -78,23 +78,9 @@ export function Hero() {
             </div>
 
             {/* Professional Statement */}
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6 max-w-xl border-l-2 border-primary/60 pl-4 italic">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-8 max-w-xl border-l-2 border-primary/60 pl-4 italic">
               &ldquo;{t.hero.statement}&rdquo;
             </p>
-
-            {/* Factual Highlights Row */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7 py-4 border-y border-border">
-              {t.hero.highlights.map((item) => (
-                <div key={item.label}>
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-                    {item.label}
-                  </p>
-                  <p className="text-xs sm:text-sm font-semibold text-foreground mt-0.5">
-                    {item.value}
-                  </p>
-                </div>
-              ))}
-            </div>
 
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap gap-3 items-center mb-7">
