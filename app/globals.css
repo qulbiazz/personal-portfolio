@@ -199,6 +199,50 @@ html {
   border-radius: 1.5rem;
 }
 
+/* ============= PRINT / SAVE AS PDF STYLES ============= */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  nav {
+    display: none !important;
+  }
+
+  .cv-print-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .cv-print-sheet * {
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .cv-print-sheet .cv-accent-text {
+    color: #c2410c !important;
+  }
+
+  .cv-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 .nav-link-active {
   color: #FF6B35;
 }

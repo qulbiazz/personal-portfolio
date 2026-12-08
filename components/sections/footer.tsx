@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { Mail, Check, Copy, Download, ExternalLink } from 'lucide-react'
+import { Mail, Check, Copy, FileText, ExternalLink, ArrowRight } from 'lucide-react'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 
 export function Footer() {
@@ -139,26 +140,24 @@ export function Footer() {
               <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
             </a>
 
-            {/* Download CV Card */}
-            <a
-              href={t.hero.cvLink}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Interactive CV Card */}
+            <Link
+              href="/cv"
               className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors group"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <div className="shrink-0 w-11 h-11 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-primary">
-                  <Download className="w-5 h-5" />
+                  <FileText className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-foreground font-semibold text-sm">{t.footer.cv}</h3>
                   <p className="text-muted-foreground text-xs sm:text-sm truncate">
-                    {t.footer.downloadCv}
+                    {t.footer.viewCv}
                   </p>
                 </div>
               </div>
-              <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
-            </a>
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
 
           {/* Divider */}

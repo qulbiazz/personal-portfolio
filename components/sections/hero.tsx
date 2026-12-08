@@ -3,9 +3,10 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { ArrowDown, Check, Copy, Download, Mail, ShieldCheck, ExternalLink } from 'lucide-react'
+import { ArrowDown, Check, Copy, FileText, Mail, Code2, ShieldCheck, ExternalLink } from 'lucide-react'
 
 export function Hero() {
   const { t, language } = usePortfolioContext()
@@ -63,10 +64,13 @@ export function Hero() {
               {t.hero.name}
             </h1>
 
-            {/* Primary QA Title & Subtitle */}
+            {/* Primary Dual-Role Title & Subtitle */}
             <div className="space-y-1.5 mb-5">
-              <p className="text-lg sm:text-xl font-bold text-foreground flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
+              <p className="text-lg sm:text-xl font-bold text-foreground flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-primary">
+                  <Code2 className="w-5 h-5 shrink-0" />
+                  <ShieldCheck className="w-5 h-5 shrink-0" />
+                </span>
                 <span>{t.hero.title}</span>
               </p>
               <p className="text-xs sm:text-sm font-mono text-muted-foreground">
@@ -74,9 +78,9 @@ export function Hero() {
               </p>
             </div>
 
-            {/* Short Professional Introduction */}
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6 max-w-xl">
-              {t.hero.intro}
+            {/* Professional Statement */}
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6 max-w-xl border-l-2 border-primary/60 pl-4 italic">
+              &ldquo;{t.hero.statement}&rdquo;
             </p>
 
             {/* Factual Highlights Row */}
@@ -97,22 +101,20 @@ export function Hero() {
             <div className="flex flex-wrap gap-3 items-center mb-7">
               <button
                 type="button"
-                onClick={() => smoothScrollToId('qa-projects')}
+                onClick={() => smoothScrollToId('projects')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-semibold rounded-xl hover:opacity-85 transition-opacity cursor-pointer text-sm shadow-xs"
               >
                 <span>{t.hero.exploreCta}</span>
                 <ArrowDown className="w-4 h-4" />
               </button>
 
-              <a
-                href={t.hero.cvLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/cv"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors text-sm shadow-xs"
               >
-                <Download className="w-4 h-4" />
-                <span>{t.hero.downloadCv}</span>
-              </a>
+                <FileText className="w-4 h-4" />
+                <span>{t.hero.viewCv}</span>
+              </Link>
             </div>
 
             {/* GitHub, LinkedIn, and Email Links */}

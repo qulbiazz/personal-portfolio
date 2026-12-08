@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
-import { Calendar, Briefcase, ChevronDown, Users, Award, Trophy } from 'lucide-react'
+import { Calendar, Briefcase, ChevronDown, Users, Award } from 'lucide-react'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import Image from 'next/image'
 
@@ -24,7 +24,7 @@ export function Experience() {
     <section
       id="experience"
       ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/30 border-t border-border overflow-hidden"
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border overflow-hidden"
     >
       <div className="max-w-4xl mx-auto">
         <motion.div
@@ -60,28 +60,6 @@ export function Experience() {
                   : t.experience.titleCommitteeAccent}
               </span>
             </h2>
-          </div>
-
-          {/* Documented Achievements */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-primary" />
-              <span>{t.experience.achievementsTitle}</span>
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {t.experience.achievements.map((ach) => (
-                <div
-                  key={ach.title}
-                  className="p-5 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors space-y-1.5 shadow-xs"
-                >
-                  <p className="text-sm sm:text-base font-bold text-foreground">{ach.title}</p>
-                  <p className="text-xs font-semibold text-primary">{ach.org}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1">
-                    {ach.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Experience Tabs */}

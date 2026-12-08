@@ -3,31 +3,33 @@ export const translations = {
     nav: {
       about: 'Tentang',
       skills: 'Keahlian',
-      qaProjects: 'Proyek QA',
-      devProjects: 'Proyek Dev',
+      projects: 'Proyek',
       experience: 'Pengalaman',
+      achievements: 'Pencapaian',
       contact: 'Kontak',
+      cv: 'CV',
       cta: 'Hubungi Saya',
     },
     hero: {
-      eyebrow: 'TERBUKA UNTUK MAGANG SOFTWARE QA · ECENTRIX, MALANG',
+      eyebrow: 'TERBUKA UNTUK MAGANG FRONTEND DEVELOPER & QA · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
-      title: 'Software Quality Assurance Enthusiast',
-      subtitle: 'Mahasiswa Teknik Informatika | Software Testing | Web Development',
-      intro:
-        'Mahasiswa aktif semester 6 D-IV Teknik Informatika di Politeknik Negeri Malang dengan dasar pengembangan aplikasi web/mobile, pengujian fungsional, perancangan test scenario & test case, serta otomasi pengujian menggunakan Playwright dan TypeScript.',
-      exploreCta: 'Jelajahi Proyek Saya',
+      title: 'Frontend Developer & QA Enthusiast',
+      subtitle: 'Mahasiswa Teknik Informatika | ReactJS | Web Development | Software Testing',
+      statement:
+        'Membangun aplikasi web yang ramah pengguna dan memastikan kualitas perangkat lunak melalui pengujian yang terstruktur.',
+      exploreCta: 'Jelajahi Proyek',
       downloadCv: 'Unduh CV',
+      viewCv: 'Lihat CV (QA & Dev)',
       cvLink: 'https://drive.google.com/file/d/1UhdBwjxzVZtU4qiVq-Q0djXvS46cPrQr/view?usp=sharing',
       email: 'qulbiazzumi29@gmail.com',
       githubUrl: 'https://github.com/qulbiazz',
       linkedinUrl: 'https://www.linkedin.com/in/qulbikhutsiazzumi/',
-      badgeLabel: 'Fokus Saat Ini',
-      badgeValue: 'Quality Assurance & Test Automation',
+      badgeLabel: 'Target Peran Magang',
+      badgeValue: 'Frontend Dev & Software QA',
       highlights: [
-        { label: 'Program Studi', value: 'D-IV Teknik Informatika · Sem 6' },
-        { label: 'Fokus Pengujian', value: 'Manual & Playwright E2E' },
-        { label: 'Keunggulan Pendukung', value: 'Web Dev & Evaluasi UI/UX' },
+        { label: 'Pendidikan', value: 'D-IV Teknik Informatika · Sem 6' },
+        { label: 'Frontend', value: 'ReactJS, Next.js & Tailwind CSS' },
+        { label: 'Quality Assurance', value: 'Manual Testing & Playwright E2E' },
       ],
     },
     about: {
@@ -35,60 +37,77 @@ export const translations = {
       title: 'Tentang',
       titleAccent: 'Saya',
       paragraphs: [
-        'Saya adalah mahasiswa Teknik Informatika di Politeknik Negeri Malang dengan minat pada bidang Software Quality Assurance dan pengembangan perangkat lunak. Saya memiliki pengalaman mengerjakan proyek aplikasi web dan mobile, dengan pemahaman terhadap alur kerja aplikasi, kebutuhan pengguna, dan perancangan antarmuka.',
-        'Saya tertarik pada pengujian perangkat lunak, khususnya pengujian fungsional, perancangan test case, identifikasi bug, dan dokumentasi pengujian. Latar belakang saya di bidang desain UI/UX juga membantu saya mengevaluasi usability aplikasi dan mengidentifikasi potensi kendala dari sudut pandang pengguna.',
-        'Saya terus mengembangkan keterampilan dalam metodologi dan alat pengujian perangkat lunak, termasuk pengujian manual dan pengujian otomatis menggunakan Playwright. Saya senang belajar, memecahkan masalah, dan berkolaborasi bersama tim pengembang untuk menghadirkan produk perangkat lunak yang andal.',
+        'Saya adalah mahasiswa aktif semester 6 D-IV Teknik Informatika di Politeknik Negeri Malang dengan dua kompetensi yang saling melengkapi: pengembangan frontend web dan Software Quality Assurance (QA). Saya berpengalaman membangun antarmuka aplikasi web menggunakan HTML, CSS, JavaScript, ReactJS, Next.js, dan Tailwind CSS serta mengintegrasikannya dengan REST API backend.',
+        'Di sisi Quality Assurance, saya tertarik pada pengujian fungsional, perancangan test scenario dan test case (positif & negatif), pelaporan bug yang sistematis, serta pengujian otomatis lintas browser menggunakan Playwright dan TypeScript. Latar belakang saya dalam desain UI/UX juga membantu saya meninjau kegunaan aplikasi dari perspektif pengguna.',
+        'Dengan pemahaman terhadap alur frontend sekaligus praktik pengujian terstruktur, saya siap berkontribusi di tim pengembangan eCentrix Malang baik sebagai Frontend Developer Intern maupun Quality Assurance Intern.',
       ],
       pillars: [
         {
-          title: 'Pengujian Fungsional & E2E',
-          desc: 'Terbiasa menyusun test scenario, test case positif/negatif, validasi aturan bisnis, serta otomasi lintas-browser dengan Playwright dan TypeScript.',
+          title: 'Pengembangan Frontend Web',
+          desc: 'Membangun antarmuka web responsif, komponen UI terstruktur, dan integrasi REST API menggunakan ReactJS, Next.js, Tailwind CSS, dan Blade.',
         },
         {
-          title: 'Dokumentasi & Pelaporan Bug',
-          desc: 'Mampu mendokumentasikan langkah reproduksi, hasil aktual vs ekspektasi, tingkat keparahan, serta bukti eksekusi secara sistematis.',
+          title: 'Software Testing & QA',
+          desc: 'Merancang test scenario & test case, melakukan pengujian fungsional manual, mendokumentasikan bug, dan mengotomasi uji E2E dengan Playwright.',
         },
         {
-          title: 'Sinergi Dev & UI/UX',
-          desc: 'Pengalaman pengembangan web/mobile serta desain UI/UX mendukung komunikasi efektif dengan developer dan evaluasi usability dari sisi pengguna.',
+          title: 'Sinergi UI/UX & Kolaborasi Tim',
+          desc: 'Memahami alur pengguna, desain sistem di Figma, serta alur kerja Git/GitHub untuk berkolaborasi efektif bersama desainer dan engineer.',
         },
       ],
       educationTitle: 'Pendidikan',
-      clickToClose: 'Tutup detail',
-      clickToDetails: 'Lihat detail',
       polinema: {
         degree: 'D-IV Teknik Informatika',
         school: 'Politeknik Negeri Malang',
         period: '2024 – Sekarang · Mahasiswa Aktif Semester 6',
-        summary: 'IPK: 3.77 / 4.00 · Fokus: Rekayasa Perangkat Lunak & Penjaminan Mutu',
+        summary: 'IPK: 3.77 / 4.00 · Fokus: Pengembangan Web & Penjaminan Mutu',
         details: [
-          'Menempuh studi D-IV Teknik Informatika dengan mata kuliah terkait Penjaminan Mutu Perangkat Lunak (PMPL), Analisis & Desain Berorientasi Objek, Basis Data, dan Pemrograman Web Lanjut.',
+          'Mempelajari Pemrograman Web Lanjut, Penjaminan Mutu Perangkat Lunak (PMPL), Analisis & Desain Berorientasi Objek, serta Basis Data.',
           'Kontingen Program Kreativitas Mahasiswa (PKM-KC) Politeknik Negeri Malang 2025.',
-          'Mengaplikasikan pengujian Black Box, Feature Testing, serta otomasi E2E Playwright pada proyek perkuliahan dan Project-Based Learning (PBL).',
+          'Menggabungkan implementasi frontend (React/Next.js/Laravel Blade) dengan pengujian Black Box dan otomasi E2E Playwright pada proyek PBL.',
         ],
       },
       smk: {
         degree: 'Rekayasa Perangkat Lunak',
         school: 'SMK Negeri 1 Kepanjen',
         period: '2021 – 2024',
-        summary: 'Nilai Akhir: 87.57 / 100.00 · Dasar Pengembangan Perangkat Lunak & Desain',
+        summary: 'Nilai Akhir: 87.57 / 100.00 · Dasar Rekayasa Perangkat Lunak & Desain',
         details: [
           'Finalis Kompetisi FIKSI Jenjang SMK Tingkat Nasional Tahun 2022 yang diselenggarakan oleh Kemendikbudristek.',
-          'Anggota Tim Debat sekolah, melatih pola pikir analitis, argumentasi terstruktur, dan komunikasi.',
+          'Anggota Tim Debat sekolah, melatih berpikir analitis, logis, dan komunikasi terstruktur.',
         ],
       },
     },
     skills: {
-      eyebrow: 'Kompetensi Teknis',
+      eyebrow: 'Kompetensi Utama',
       title: 'Keahlian',
       titleAccent: 'Teknis',
       subtitle:
-        'Disusun sesuai pengalaman aktual dalam pengujian perangkat lunak, pengembangan aplikasi, dan kolaborasi tim — tanpa angka persentase buatan.',
+        'Dua bidang keahlian utama yang saling melengkapi — hanya menampilkan keterampilan yang didukung pengalaman proyek dan studi aktual tanpa persentase buatan.',
       categories: [
         {
-          id: 'testing',
-          title: 'Software Testing',
-          description: 'Metodologi dan praktik pengujian yang diterapkan pada proyek akademik & PBL.',
+          id: 'frontend',
+          title: 'Frontend Development',
+          description:
+            'Teknologi dan praktik yang digunakan dalam pengembangan antarmuka web responsif serta integrasi API.',
+          items: [
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'ReactJS',
+            'Next.js',
+            'Tailwind CSS',
+            'Responsive Web Design',
+            'REST API Integration',
+            'Git and GitHub',
+            'Figma',
+          ],
+        },
+        {
+          id: 'qa',
+          title: 'Quality Assurance',
+          description:
+            'Metodologi pengujian manual, perancangan kasus uji, pelaporan cacat, dan otomasi pengujian.',
           items: [
             'Manual Testing',
             'Functional Testing',
@@ -98,158 +117,113 @@ export const translations = {
             'Regression Testing',
             'Bug Reporting',
             'Test Documentation',
-          ],
-        },
-        {
-          id: 'tools',
-          title: 'Testing Tools',
-          description: 'Perangkat yang digunakan untuk otomasi browser, inspeksi web, dan eksplorasi API.',
-          items: ['Playwright', 'TypeScript', 'Postman', 'Chrome DevTools'],
-        },
-        {
-          id: 'technical',
-          title: 'Technical Knowledge',
-          description: 'Fondasi teknologi pengembangan web, basis data, dan siklus hidup perangkat lunak.',
-          items: ['HTML', 'CSS', 'JavaScript', 'SQL', 'REST API', 'Git', 'GitHub', 'SDLC', 'STLC'],
-        },
-        {
-          id: 'supporting',
-          title: 'Supporting Skills',
-          description: 'Kemampuan analitis, komunikasi, dan evaluasi antarmuka pengguna.',
-          items: [
-            'Analytical Thinking',
-            'Problem Solving',
-            'Attention to Detail',
-            'Documentation',
-            'Team Collaboration',
-            'UI/UX Evaluation',
+            'Playwright',
+            'TypeScript',
+            'Postman',
           ],
         },
       ],
     },
-    qaSection: {
-      eyebrow: 'Fokus Utama Portofolio',
+    projectsSection: {
+      eyebrow: 'Karya & Bukti Teknis',
       title: 'Proyek',
-      titleAccent: 'Quality Assurance',
+      titleAccent: 'Unggulan',
       subtitle:
-        'Studi kasus pengujian nyata berdasarkan repositori dan laporan pengujian aktual. Data yang belum dieksekusi ditandai secara jujur sebagai TODO.',
-      viewCaseStudy: 'Lihat Detail Studi Kasus QA',
-      viewRepo: 'Repositori GitHub',
-      placeholderBadge: 'Placeholder TODO',
-      executedBadge: 'Terverifikasi',
-    },
-    devSection: {
-      eyebrow: 'Bukti Teknis Pendukung',
-      title: 'Proyek',
-      titleAccent: 'Pengembangan',
-      subtitle:
-        'Pengalaman membangun sistem informasi web dan aplikasi berbasis machine learning yang memperkuat pemahaman arsitektur backend, database, dan alur pengguna.',
-      viewDetails: 'Lihat Arsitektur & Detail',
-      viewRepo: 'Buka GitHub',
-      modalArchitecture: 'Arsitektur & Implementasi',
-      modalWorkflow: 'Alur Kerja Aplikasi',
-      modalQaRelevance: 'Relevansi terhadap Software QA',
-      modalTechStack: 'Teknologi',
-      close: 'Tutup',
+        'Pilih kategori untuk meninjau proyek Frontend Development (kode sumber aktual) maupun Software Testing & QA (laporan uji & studi kasus).',
+      filters: {
+        all: 'Semua Proyek',
+        frontend: 'Frontend Development',
+        qa: 'Software Testing & QA',
+      },
+      viewDetails: 'Lihat Detail Proyek',
+      viewRepo: 'GitHub',
+      liveDemo: 'Live Demo',
+      todoBadge: 'Placeholder TODO',
     },
     experience: {
-      eyebrow: 'Rekam Jejak & Pencapaian',
-      title: 'Pengalaman &',
-      titleWorkAccent: 'Profesional',
+      eyebrow: 'Riwayat Kerja & Organisasi',
+      title: 'Pengalaman',
+      titleWorkAccent: 'Kerja & Magang',
       titleOrgAccent: 'Organisasi',
       titleCommitteeAccent: 'Kepanitiaan',
-      subtitleWork: 'Pengalaman Kerja & Magang',
-      subtitleOrg: 'Aktivitas Organisasi',
+      subtitleWork: 'Pengalaman Industri & Magang',
+      subtitleOrg: 'Pengalaman Organisasi Kampus',
       subtitleCommittee: 'Kepemimpinan & Kepanitiaan',
       tabWork: 'Kerja & Magang',
       tabOrg: 'Organisasi',
       tabCommittee: 'Kepanitiaan',
-      achievementsTitle: 'Pencapaian Terdokumentasi',
-      achievements: [
-        {
-          title: 'Finalis FIKSI SMK Tingkat Nasional 2022',
-          org: 'Kemendikbudristek RI · SMK Negeri 1 Kepanjen',
-          desc: 'Mewakili sekolah di Festival Inovasi dan Kewirausahaan Siswa Indonesia (FIKSI) tingkat nasional dalam perancangan solusi produk kreatif dan analisis kebutuhan.',
-        },
-        {
-          title: 'Kontingen PKM-KC POLINEMA 2025',
-          org: 'Program Kreativitas Mahasiswa — Karya Cipta · Politeknik Negeri Malang',
-          desc: 'Berpartisipasi sebagai kontingen PKM bidang Karya Cipta dengan fokus pada inovasi teknologi, dokumentasi rancangan, dan kolaborasi tim lintas peran.',
-        },
-      ],
       items: [
         {
           id: 5,
           logo: '/exp-logo-company/get-aplikasi.jpg',
-          title: 'UI/UX Designer (Evaluasi Alur & Pengujian Usability)',
+          title: 'UI/UX Design Intern (Usability & Implementasi Alur)',
           companies: ['GET Aplikasi'],
           period: 'Oktober 2025 - November 2025',
           description:
-            'Magang UI/UX berkolaborasi bersama tim pengembang untuk memastikan kesesuaian alur pengguna, spesifikasi komponen responsif, dan pengujian usability awal.',
+            'Magang UI/UX berkolaborasi bersama developer untuk membangun wireframe responsif, prototipe Figma, dan pengujian usability awal.',
           bullets: [
-            'Melakukan pengujian kegunaan awal (usability testing) untuk mengidentifikasi titik hambatan dan potensi inkonsistensi interaksi pada alur utama web dan mobile.',
-            'Menyusun wireframe terstruktur serta prototipe interaktif Figma sebagai acuan implementasi tim developer.',
+            'Merancang komponen UI responsif dan prototipe interaktif Figma yang siap diterjemahkan ke kode frontend.',
+            'Melakukan pengujian usability awal guna mengidentifikasi hambatan pengguna dan inkonsistensi interaksi.',
           ],
         },
         {
           id: 4,
           logo: '/exp-logo-company/exp-inc.png',
-          title: 'Desainer Grafis & Aset Digital',
+          title: 'Graphic Designer (Kontrak)',
           companies: ['EXP INC'],
           period: 'November 2025 - Desember 2025',
           description:
-            'Bekerja kontrak mengelola iterasi revisi klien, pemeriksaan kualitas pra-produksi, dan konsistensi standar visual.',
+            'Mengelola iterasi umpan balik klien, pemeriksaan detail pra-produksi, dan konsistensi panduan visual.',
           bullets: [
-            'Mengelola siklus feedback dan verifikasi detail teknis sebelum serah terima aset siap produksi.',
-            'Menjaga ketelitian standar spesifikasi dan dokumentasi panduan merek.',
+            'Mengoordinasikan siklus revisi dan pengecekan ketelitian spesifikasi sebelum aset diserahkan.',
           ],
         },
         {
           id: 6,
           logo: '/exp-logo-company/goals-academy.jpg',
-          title: 'Desain Grafis (Kontrak)',
+          title: 'Graphic Designer (Kontrak)',
           companies: ['Goals Academy'],
           period: 'April 2026 - Mei 2026',
           description:
-            'Menyusun materi pembelajaran digital dan konten kampanye sesuai brief, SOP, serta tenggat waktu yang ketat.',
+            'Menyusun aset pembelajaran digital dan konten kampanye sesuai brief, SOP, dan tenggat waktu ketat.',
           bullets: [
-            'Berkolaborasi dengan tim lintas fungsi dalam memverifikasi kesesuaian brief, SOP, dan kualitas output sebelum publikasi.',
+            'Berkolaborasi dengan tim pemasaran dalam memverifikasi kesesuaian brief dan kualitas aset sebelum publikasi.',
           ],
         },
         {
           id: 1,
           logo: '/exp-logo-company/kampus-indonesia.jpg',
-          title: 'Desain Grafis (Magang)',
+          title: 'Graphic Design Intern',
           companies: ['Kampus Indonesia'],
           period: 'Januari 2026 - Mei 2026',
           description:
-            'Magang memproduksi aset pembelajaran digital terstandarisasi dan template kerja ulang untuk efisiensi alur produksi tim.',
+            'Magang memproduksi aset pembelajaran digital dan membangun template desain yang dapat digunakan ulang.',
           bullets: [
-            'Meningkatkan konsistensi alur kerja tim melalui dokumentasi template dan pengecekan kualitas aset sebelum rilis.',
+            'Meningkatkan efisiensi produksi aset melalui standarisasi template dan pemeriksaan kualitas konten.',
           ],
         },
         {
           id: 2,
           logo: '/exp-logo-company/jacktrans-malang.jpg',
-          title: 'Desain Visual (Magang)',
+          title: 'Visual Design Intern',
           companies: ['JackTrans Malang'],
           period: 'Januari 2026 - April 2026',
           description:
-            'Magang menangani komunikasi visual informasi layanan perjalanan dengan perhatian tinggi pada kejelasan informasi pelanggan.',
+            'Memproduksi materi komunikasi visual layanan perjalanan dengan ketelitian informasi jadwal dan paket.',
           bullets: [
-            'Memastikan akurasi informasi jadwal, paket layanan, dan keterbacaan visual materi publikasi.',
+            'Menjaga konsistensi visual dan kejelasan informasi layanan bagi pelanggan.',
           ],
         },
         {
           id: 3,
           logo: '/exp-logo-company/deary-castle.jpg',
-          title: 'Desain Grafis (Magang)',
+          title: 'Graphic Design Intern',
           companies: ['Deary Castle'],
           period: 'Desember 2025 - Januari 2026',
           description:
-            'Magang mengelola materi komunikasi produk dan tata letak kemasan dengan verifikasi detail cetak.',
+            'Mengelola tata letak komunikasi merek dan aset promosi ritel dengan verifikasi detail cetak.',
           bullets: [
-            'Melakukan pemeriksaan detail tipografi, tata letak, dan kesiapan dokumen promosi.',
+            'Memeriksa hierarki tipografi, keselarasan layout, dan spesifikasi dokumen sebelum cetak.',
           ],
         },
       ],
@@ -262,7 +236,7 @@ export const translations = {
           description:
             'Mengoordinasikan divisi pendukung, tata kelola media digital, serta pengembangan website resmi organisasi.',
           bullets: [
-            'Membangun dan memelihara website informasi resmi organisasi menggunakan Google Sites dengan fokus pada struktur informasi yang jelas dan responsif di mobile.',
+            'Membangun dan memelihara website informasi resmi organisasi dengan struktur navigasi yang jelas dan responsif di mobile.',
             'Mengoordinasikan administrasi digital dan alur kerja lintas divisi pendukung.',
           ],
         },
@@ -272,10 +246,9 @@ export const translations = {
           companies: ['UKM Pendidikan dan Penalaran POLINEMA'],
           period: '2025',
           description:
-            'Mengelola pengembangan website berbasis WordPress serta mendukung kebutuhan publikasi ilmiah organisasi.',
+            'Mengembangkan dan memelihara portal web WordPress organisasi serta mendukung publikasi kegiatan ilmiah.',
           bullets: [
-            'Merancang, membangun, dan melakukan pemeriksaan responsivitas lintas perangkat pada portal web WordPress organisasi.',
-            'Berkolaborasi dalam tim kepanitiaan Forum Diskusi Ilmiah (FDI) dan LKMM-TD 2025.',
+            'Mengelola tema responsif, struktur arsip publikasi, dan pengecekan tampilan lintas perangkat.',
           ],
         },
         {
@@ -284,9 +257,9 @@ export const translations = {
           companies: ['Workshop Riset Informatika (WRI) POLINEMA'],
           period: '2025',
           description:
-            'Mengikuti kelas peminatan perancangan produk digital pada komunitas riset dan teknologi mahasiswa JTI POLINEMA.',
+            'Mengikuti kelas peminatan perancangan produk digital pada komunitas riset mahasiswa Teknologi Informasi POLINEMA.',
           bullets: [
-            'Mempelajari arsitektur informasi, wireframing, aksesibilitas antarmuka, dan usability testing untuk aplikasi web dan mobile.',
+            'Mempelajari arsitektur informasi, wireframing, prinsip aksesibilitas, dan usability testing untuk aplikasi web dan mobile.',
           ],
         },
         {
@@ -295,9 +268,9 @@ export const translations = {
           companies: ['UKM Usaha Mahasiswa POLINEMA'],
           period: '2025',
           description:
-            'Berfokus pada perencanaan program inovasi mahasiswa serta koordinasi acara berskala nasional.',
+            'Berfokus pada inovasi program kerja dan koordinasi acara berskala nasional.',
           bullets: [
-            'Ketua Pelaksana Proker GREATS 2025 (Kompetisi Business Plan Nasional & Seminar Kewirausahaan): memimpin koordinasi lintas divisi dari perencanaan hingga eksekusi.',
+            'Ketua Pelaksana Proker GREATS 2025 (National Business Plan Competition & Seminar Kewirausahaan).',
           ],
         },
       ],
@@ -308,9 +281,9 @@ export const translations = {
           companies: ['UKM Usaha Mahasiswa POLINEMA'],
           period: '2025',
           description:
-            'Memimpin perencanaan, penjadwalan, manajemen risiko, dan sinkronisasi lintas divisi pada kompetisi nasional.',
+            'Memimpin perencanaan, penjadwalan, dan sinkronisasi lintas divisi dalam penyelenggaraan kompetisi bisnis tingkat nasional.',
           bullets: [
-            'Mengawal alur registrasi peserta, jadwal acara, dan koordinasi operasional agar berjalan tanpa hambatan kritis.',
+            'Mengawal alur registrasi peserta, jadwal acara, dan koordinasi operasional seluruh panitia.',
           ],
         },
         {
@@ -319,9 +292,9 @@ export const translations = {
           companies: ['UKM Usaha Mahasiswa POLINEMA'],
           period: '2026',
           description:
-            'Mengembangkan situs web informasi organisasi dan menguji keterbacaan di perangkat mobile.',
+            'Mengembangkan website informasi organisasi dan memvalidasi keterbacaan pada layar mobile.',
           bullets: [
-            'Menata arsitektur informasi dan memastikan halaman mudah diperbarui oleh pengurus.',
+            'Menata struktur informasi agar mudah diakses dan diperbarui oleh pengurus organisasi.',
           ],
         },
         {
@@ -329,10 +302,37 @@ export const translations = {
           title: 'Creative Coordinator – Studi Banding 2025',
           companies: ['UKM Usaha Mahasiswa POLINEMA'],
           period: '2025',
-          description: 'Mengoordinasikan aset presentasi, dokumentasi, dan kelengkapan acara.',
+          description: 'Mengoordinasikan materi presentasi, dokumentasi, dan publikasi kegiatan.',
           bullets: [
-            'Memastikan konsistensi materi presentasi dan dokumentasi resmi kegiatan antar-universitas.',
+            'Menjaga konsistensi materi presentasi dan dokumentasi resmi acara.',
           ],
+        },
+      ],
+    },
+    achievements: {
+      eyebrow: 'Penghargaan & Pengakuan',
+      title: 'Pencapaian',
+      titleAccent: 'Terdokumentasi',
+      subtitle:
+        'Pencapaian kompetisi nasional, program kreativitas mahasiswa, dan peran kepemimpinan yang terdokumentasi.',
+      items: [
+        {
+          badge: 'Nasional · 2022',
+          title: 'Finalis FIKSI SMK Tingkat Nasional 2022',
+          org: 'Kemendikbudristek RI · SMK Negeri 1 Kepanjen',
+          desc: 'Mewakili sekolah dalam Festival Inovasi dan Kewirausahaan Siswa Indonesia (FIKSI) tingkat nasional dalam perancangan solusi produk dan analisis kebutuhan.',
+        },
+        {
+          badge: 'Karya Cipta · 2025',
+          title: 'Kontingen PKM-KC POLINEMA 2025',
+          org: 'Program Kreativitas Mahasiswa — Karya Cipta · Politeknik Negeri Malang',
+          desc: 'Terpilih dalam kontingen PKM-KC Politeknik Negeri Malang dengan fokus pada inovasi teknologi, dokumentasi sistem, dan kolaborasi tim.',
+        },
+        {
+          badge: 'Akademik · 2024–Sekarang',
+          title: 'D-IV Teknik Informatika · IPK 3.77 / 4.00',
+          org: 'Politeknik Negeri Malang (Semester 6 Aktif)',
+          desc: 'Menempuh perkuliahan rekayasa perangkat lunak, pemrograman web, basis data, dan penjaminan mutu perangkat lunak dengan fokus praktik proyek nyata.',
         },
       ],
     },
@@ -340,15 +340,15 @@ export const translations = {
       eyebrow: 'Kontak & Tautan',
       title: 'Mari',
       titleAccent: 'Terhubung',
-      desc: 'Tertarik berdiskusi mengenai posisi Magang Software Quality Assurance di eCentrix, Malang atau kolaborasi pengujian perangkat lunak? Silakan hubungi saya melalui kanal berikut.',
+      desc: 'Terbuka untuk peluang magang Frontend Developer Intern maupun Quality Assurance (QA) Intern di eCentrix, Malang. Hubungi saya melalui tautan di bawah ini.',
       email: 'Email',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       cv: 'Curriculum Vitae',
       downloadCv: 'Unduh CV (PDF)',
+      viewCv: 'Lihat CV Interaktif & PDF',
       copied: 'Email tersalin!',
       clickToCopy: 'Salin',
-      openLink: 'Buka',
       rights: '© 2026 Qulbi Khutsi Azzumi. Dibangun dengan Next.js & TypeScript.',
     },
   },
@@ -356,31 +356,33 @@ export const translations = {
     nav: {
       about: 'About',
       skills: 'Skills',
-      qaProjects: 'QA Projects',
-      devProjects: 'Dev Projects',
+      projects: 'Projects',
       experience: 'Experience',
+      achievements: 'Achievements',
       contact: 'Contact',
+      cv: 'CV',
       cta: 'Contact Me',
     },
     hero: {
-      eyebrow: 'TARGETING SOFTWARE QA INTERNSHIP · ECENTRIX, MALANG',
+      eyebrow: 'TARGETING FRONTEND DEVELOPER & QA INTERNSHIP · ECENTRIX, MALANG',
       name: 'Qulbi Khutsi Azzumi',
-      title: 'Software Quality Assurance Enthusiast',
-      subtitle: 'Informatics Engineering Student | Software Testing | Web Development',
-      intro:
-        'Active 6th-semester D-IV Informatics Engineering student at State Polytechnic of Malang with hands-on experience in web & mobile development, functional testing, test case design, defect reporting, and browser test automation using Playwright and TypeScript.',
-      exploreCta: 'Explore My Projects',
+      title: 'Frontend Developer & QA Enthusiast',
+      subtitle: 'Informatics Engineering Student | ReactJS | Web Development | Software Testing',
+      statement:
+        'Building user-friendly web applications and ensuring software quality through structured testing.',
+      exploreCta: 'Explore Projects',
       downloadCv: 'Download CV',
+      viewCv: 'View CV (QA & Dev)',
       cvLink: 'https://drive.google.com/file/d/196LU47QA2WYuW9Pqre8z9oi0vZLOzVeM/view?usp=sharing',
       email: 'qulbiazzumi29@gmail.com',
       githubUrl: 'https://github.com/qulbiazz',
       linkedinUrl: 'https://www.linkedin.com/in/qulbikhutsiazzumi/',
-      badgeLabel: 'Current Focus',
-      badgeValue: 'Quality Assurance & Test Automation',
+      badgeLabel: 'Target Internship Roles',
+      badgeValue: 'Frontend Dev & Software QA',
       highlights: [
         { label: 'Education', value: 'D-IV Informatics · 6th Semester' },
-        { label: 'Testing Focus', value: 'Manual & Playwright E2E' },
-        { label: 'Supporting Edge', value: 'Web Dev & UI/UX Evaluation' },
+        { label: 'Frontend', value: 'ReactJS, Next.js & Tailwind CSS' },
+        { label: 'Quality Assurance', value: 'Manual Testing & Playwright E2E' },
       ],
     },
     about: {
@@ -388,60 +390,77 @@ export const translations = {
       title: 'About',
       titleAccent: 'Me',
       paragraphs: [
-        'I am an Informatics Engineering student at State Polytechnic of Malang with an interest in Software Quality Assurance and software development. I have experience working on web and mobile application projects, with an understanding of application workflows, user requirements, and interface design.',
-        "I am interested in software testing, particularly functional testing, test case design, bug identification, and test documentation. My background in UI/UX design also helps me evaluate application usability and identify potential issues from the user's perspective.",
-        'I am continuously developing my skills in software testing methodologies and tools, including manual testing and automated testing using Playwright. I enjoy learning, problem-solving, and collaborating with development teams to deliver reliable software products.',
+        'I am an active 6th-semester D-IV Informatics Engineering student at State Polytechnic of Malang with two complementary competencies: frontend web development and Software Quality Assurance (QA). I have hands-on experience building web application interfaces using HTML, CSS, JavaScript, ReactJS, Next.js, and Tailwind CSS, as well as integrating frontend views with backend REST APIs.',
+        "In Software Quality Assurance, I focus on functional testing, test scenario and test case design (positive and negative testing), structured bug reporting, and browser test automation with Playwright and TypeScript. My background in UI/UX design also strengthens my ability to evaluate usability and catch edge cases from the end user's perspective.",
+        'By combining practical frontend development skills with structured software testing methodologies, I am prepared to collaborate effectively with engineering teams at eCentrix, Malang—whether contributing as a Frontend Developer Intern or a Quality Assurance Intern.',
       ],
       pillars: [
         {
-          title: 'Functional & E2E Testing',
-          desc: 'Experienced in writing test scenarios, positive/negative test cases, business rule checks, and cross-browser automation with Playwright and TypeScript.',
+          title: 'Frontend Web Development',
+          desc: 'Building responsive web interfaces, reusable UI components, and REST API integrations using ReactJS, Next.js, Tailwind CSS, and Blade.',
         },
         {
-          title: 'Systematic Defect Reporting',
-          desc: 'Documenting clear reproduction steps, expected vs. actual outcomes, severity/priority levels, and execution evidence for developers.',
+          title: 'Software Testing & QA',
+          desc: 'Designing test scenarios and test cases, executing manual functional checks, documenting defects systematically, and automating E2E checks with Playwright.',
         },
         {
-          title: 'Dev & UI/UX Collaboration',
-          desc: 'Background in web/mobile builds and UI/UX design enables smooth communication with engineers and user-centered usability evaluation.',
+          title: 'UI/UX & Team Collaboration',
+          desc: 'Applying user-flow evaluation, Figma prototypes, and Git/GitHub version control to work smoothly alongside designers and developers.',
         },
       ],
       educationTitle: 'Education',
-      clickToClose: 'Hide details',
-      clickToDetails: 'View details',
       polinema: {
         degree: 'D-IV Informatics Engineering',
         school: 'State Polytechnic of Malang',
         period: '2024 – Present · Active 6th-Semester Student',
-        summary: 'GPA: 3.77 / 4.00 · Focus: Software Development & Quality Assurance',
+        summary: 'GPA: 3.77 / 4.00 · Focus: Web Development & Software Quality Assurance',
         details: [
-          'Pursuing a Bachelor of Applied Science (D-IV) in Informatics Engineering, studying Software Quality Assurance (PMPL), Object-Oriented Analysis & Design, Databases, and Advanced Web Programming.',
+          'Completed coursework in Advanced Web Programming, Software Quality Assurance (PMPL), Object-Oriented Analysis & Design, and Databases.',
           'Contingent member of the 2025 POLINEMA Student Creativity Program (PKM-KC — Karsa Cipta).',
-          'Applied Black Box functional testing, Laravel feature tests, and Playwright E2E automation across coursework and Project-Based Learning (PBL) systems.',
+          'Combined frontend implementation (React/Next.js/Laravel Blade) with Black Box testing and Playwright E2E automation across academic PBL projects.',
         ],
       },
       smk: {
         degree: 'Software Engineering',
         school: 'State Vocational School 1 Kepanjen',
         period: '2021 – 2024',
-        summary: 'Final Score: 87.57 / 100.00 · Software Development & Design Foundations',
+        summary: 'Final Score: 87.57 / 100.00 · Software Engineering & Design Foundations',
         details: [
           'Finalist of the 2022 National Vocational High School FIKSI Competition organized by the Ministry of Education, Culture, Research, and Technology.',
-          'Debate Team member, strengthening analytical reasoning, structured argumentation, and clear communication.',
+          'Debate Team member, strengthening analytical reasoning, structured argumentation, and communication.',
         ],
       },
     },
     skills: {
-      eyebrow: 'Technical Capabilities',
+      eyebrow: 'Core Competencies',
       title: 'Technical',
       titleAccent: 'Skills',
       subtitle:
-        'Organized by actual testing, tooling, engineering, and analytical experience — without fabricated proficiency percentages.',
+        'Organized into two complementary tracks — displaying only skills backed by actual project and coursework experience, with zero fabricated percentages.',
       categories: [
         {
-          id: 'testing',
-          title: 'Software Testing',
-          description: 'Core QA methodologies and documentation practices applied in academic and PBL projects.',
+          id: 'frontend',
+          title: 'Frontend Development',
+          description:
+            'Technologies and practices applied to build responsive web interfaces and connect frontend components to backend APIs.',
+          items: [
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'ReactJS',
+            'Next.js',
+            'Tailwind CSS',
+            'Responsive Web Design',
+            'REST API Integration',
+            'Git and GitHub',
+            'Figma',
+          ],
+        },
+        {
+          id: 'qa',
+          title: 'Quality Assurance',
+          description:
+            'Testing methodologies, test case design, defect reporting, and automation tooling used across academic QA projects.',
           items: [
             'Manual Testing',
             'Functional Testing',
@@ -451,62 +470,31 @@ export const translations = {
             'Regression Testing',
             'Bug Reporting',
             'Test Documentation',
-          ],
-        },
-        {
-          id: 'tools',
-          title: 'Testing Tools',
-          description: 'Tools used for browser automation, DOM/network inspection, and API testing.',
-          items: ['Playwright', 'TypeScript', 'Postman', 'Chrome DevTools'],
-        },
-        {
-          id: 'technical',
-          title: 'Technical Knowledge',
-          description: 'Foundational web technologies, relational querying, version control, and lifecycle models.',
-          items: ['HTML', 'CSS', 'JavaScript', 'SQL', 'REST API', 'Git', 'GitHub', 'SDLC', 'STLC'],
-        },
-        {
-          id: 'supporting',
-          title: 'Supporting Skills',
-          description: 'Analytical mindset, cross-team collaboration, and usability evaluation.',
-          items: [
-            'Analytical Thinking',
-            'Problem Solving',
-            'Attention to Detail',
-            'Documentation',
-            'Team Collaboration',
-            'UI/UX Evaluation',
+            'Playwright',
+            'TypeScript',
+            'Postman',
           ],
         },
       ],
     },
-    qaSection: {
-      eyebrow: 'Primary Portfolio Focus',
+    projectsSection: {
+      eyebrow: 'Selected Works & Evidence',
       title: 'Featured',
-      titleAccent: 'QA Projects',
-      subtitle:
-        'Evidence-based quality assurance case studies backed by real repositories and test reports. Unexecuted modules are explicitly marked as TODO.',
-      viewCaseStudy: 'Inspect QA Case Study',
-      viewRepo: 'GitHub Repo',
-      placeholderBadge: 'TODO Placeholder',
-      executedBadge: 'Evidence Backed',
-    },
-    devSection: {
-      eyebrow: 'Supporting Engineering Evidence',
-      title: 'Development',
       titleAccent: 'Projects',
       subtitle:
-        'Hands-on software development projects demonstrating backend workflows, database design, and cross-service integration that support effective QA collaboration.',
-      viewDetails: 'View Architecture & Details',
-      viewRepo: 'GitHub Repo',
-      modalArchitecture: 'Architecture & Implementation',
-      modalWorkflow: 'Application Workflow',
-      modalQaRelevance: 'Relevance to Software QA',
-      modalTechStack: 'Tech Stack',
-      close: 'Close',
+        'Filter between Frontend Development implementations and Software Testing & QA case studies backed by real repositories and test reports.',
+      filters: {
+        all: 'All Projects',
+        frontend: 'Frontend Development',
+        qa: 'Software Testing & QA',
+      },
+      viewDetails: 'View Project Details',
+      viewRepo: 'GitHub',
+      liveDemo: 'Live Demo',
+      todoBadge: 'TODO Placeholder',
     },
     experience: {
-      eyebrow: 'Experience & Recognition',
+      eyebrow: 'Work & Organization History',
       title: 'Experience &',
       titleWorkAccent: 'Work History',
       titleOrgAccent: 'Organizations',
@@ -517,19 +505,6 @@ export const translations = {
       tabWork: 'Work & Internships',
       tabOrg: 'Organizations',
       tabCommittee: 'Committees',
-      achievementsTitle: 'Documented Achievements',
-      achievements: [
-        {
-          title: 'National Finalist — FIKSI SMK 2022',
-          org: 'Ministry of Education, Culture, Research & Technology · SMKN 1 Kepanjen',
-          desc: 'Represented the school at the National Vocational Student Innovation & Entrepreneurship Festival (FIKSI), practicing structured requirement analysis and product validation.',
-        },
-        {
-          title: 'PKM-KC Contingent — POLINEMA 2025',
-          org: 'Student Creativity Program (Karsa Cipta) · State Polytechnic of Malang',
-          desc: 'Selected as part of the POLINEMA PKM-KC contingent focusing on technology-based product innovation, technical documentation, and multidisciplinary teamwork.',
-        },
-      ],
       items: [
         {
           id: 5,
@@ -538,10 +513,10 @@ export const translations = {
           companies: ['GET Aplikasi'],
           period: 'October 2025 - November 2025',
           description:
-            'Collaborated closely with developers to design responsive web/mobile interfaces and validate user journeys through preliminary usability testing.',
+            'Collaborated closely with developers to design responsive interfaces, interactive Figma prototypes, and validate user journeys through usability testing.',
           bullets: [
-            'Conducted preliminary usability evaluations to detect user friction points and interaction inconsistencies across core journeys.',
-            'Produced structured wireframes and interactive Figma prototypes aligned with developer implementation constraints.',
+            'Produced responsive UI specifications and interactive prototypes ready for frontend implementation.',
+            'Conducted preliminary usability evaluations to detect user friction points and interaction inconsistencies.',
           ],
         },
         {
@@ -553,8 +528,7 @@ export const translations = {
           description:
             'Managed client feedback iterations, pre-production detail checks, and strict adherence to visual brand specifications.',
           bullets: [
-            'Coordinated structured review cycles and quality checks before delivering print-ready and digital assets.',
-            'Maintained precision in layout specifications and brand documentation.',
+            'Coordinated structured review cycles and quality checks prior to final asset delivery.',
           ],
         },
         {
@@ -564,9 +538,9 @@ export const translations = {
           companies: ['Goals Academy'],
           period: 'April 2026 - May 2026',
           description:
-            'Delivered digital learning materials and promotional assets under tight deadlines in accordance with team briefs and SOPs.',
+            'Delivered digital learning materials and campaign collateral under tight deadlines in accordance with team briefs and SOPs.',
           bullets: [
-            'Collaborated with cross-functional teams to verify brief compliance, SOP adherence, and output accuracy prior to release.',
+            'Collaborated with cross-functional teams to verify brief compliance, SOP adherence, and output accuracy.',
           ],
         },
         {
@@ -578,7 +552,7 @@ export const translations = {
           description:
             'Produced standardized digital learning materials and reusable vector templates to streamline team asset workflows.',
           bullets: [
-            'Improved workflow consistency by maintaining reusable templates and performing pre-publication quality checks.',
+            'Improved workflow consistency by maintaining reusable templates and performing pre-publication checks.',
           ],
         },
         {
@@ -588,7 +562,7 @@ export const translations = {
           companies: ['JackTrans Malang'],
           period: 'January 2026 - April 2026',
           description:
-            'Produced clear visual communication materials for travel services, focusing on accuracy and readability of schedule/package information.',
+            'Produced clear visual communication materials for travel services, focusing on accuracy and readability of schedule information.',
           bullets: [
             'Verified information clarity across service packages and promotional materials before publication.',
           ],
@@ -615,7 +589,7 @@ export const translations = {
           description:
             'Coordinated supporting organizational divisions, digital governance, and development of the official organization website.',
           bullets: [
-            'Built and maintained the official Google Sites portal with clean information architecture and mobile responsiveness verification.',
+            'Built and maintained the official organization portal with clean information architecture and mobile responsiveness verification.',
             'Coordinated digital administration and cross-division workflows.',
           ],
         },
@@ -628,7 +602,6 @@ export const translations = {
             'Developed and maintained the organization WordPress portal while supporting scholarly discussion events.',
           bullets: [
             'Built, maintained, and checked cross-device responsiveness for the organization WordPress website.',
-            'Collaborated across event committees for Forum Diskusi Ilmiah (FDI) and LKMM-TD 2025.',
           ],
         },
         {
@@ -650,7 +623,7 @@ export const translations = {
           description:
             'Focused on student program innovation and cross-division coordination for national-scale events.',
           bullets: [
-            'Project Leader (Ketua Pelaksana) for GREATS 2025 (National Business Plan Competition & Entrepreneurship Seminar): coordinated planning, workflows, and execution.',
+            'Project Leader (Ketua Pelaksana) for GREATS 2025 (National Business Plan Competition & Entrepreneurship Seminar).',
           ],
         },
       ],
@@ -689,19 +662,46 @@ export const translations = {
         },
       ],
     },
+    achievements: {
+      eyebrow: 'Awards & Recognition',
+      title: 'Documented',
+      titleAccent: 'Achievements',
+      subtitle:
+        'Verified national competition milestones, student creativity selections, and academic standing.',
+      items: [
+        {
+          badge: 'National · 2022',
+          title: 'Finalist — National Vocational High School FIKSI Competition 2022',
+          org: 'Ministry of Education, Culture, Research & Technology · SMKN 1 Kepanjen',
+          desc: 'Represented the school at the Indonesian Student Innovation & Entrepreneurship Festival (FIKSI) at the national level, focusing on product design and requirement analysis.',
+        },
+        {
+          badge: 'Karsa Cipta · 2025',
+          title: 'PKM-KC Contingent — POLINEMA 2025',
+          org: 'Student Creativity Program (Karsa Cipta) · State Polytechnic of Malang',
+          desc: 'Selected as part of the POLINEMA PKM-KC contingent focusing on technology-based innovation, system documentation, and multidisciplinary collaboration.',
+        },
+        {
+          badge: 'Academic · 2024–Present',
+          title: 'D-IV Informatics Engineering · GPA 3.77 / 4.00',
+          org: 'State Polytechnic of Malang (Active 6th-Semester Student)',
+          desc: 'Completing applied software engineering coursework spanning advanced web development, databases, and software quality assurance.',
+        },
+      ],
+    },
     footer: {
       eyebrow: 'Get In Touch',
       title: "Let's",
       titleAccent: 'Connect',
-      desc: 'Interested in discussing the Software Quality Assurance Internship at eCentrix, Malang or collaborating on software testing? Feel free to reach out through any of the channels below.',
+      desc: 'Open to both Frontend Developer Intern and Quality Assurance (QA) Intern opportunities at eCentrix, Malang. Feel free to reach out through any of the channels below.',
       email: 'Email',
       github: 'GitHub',
       linkedin: 'LinkedIn',
       cv: 'Curriculum Vitae',
       downloadCv: 'Download CV (PDF)',
+      viewCv: 'View Interactive CV & PDF',
       copied: 'Copied to clipboard!',
       clickToCopy: 'Copy',
-      openLink: 'Open',
       rights: '© 2026 Qulbi Khutsi Azzumi. Built with Next.js & TypeScript.',
     },
   },

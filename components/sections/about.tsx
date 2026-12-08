@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import Image from 'next/image'
-import { Calendar, GraduationCap, CheckSquare, Bug, Layers, ChevronDown } from 'lucide-react'
+import { Calendar, GraduationCap, Code2, ShieldCheck, Layers, ChevronDown } from 'lucide-react'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 
@@ -13,8 +13,8 @@ export function About() {
   const { t } = usePortfolioContext()
 
   const pillarIcons = [
-    <CheckSquare key="test" className="w-5 h-5 text-primary" />,
-    <Bug key="bug" className="w-5 h-5 text-primary" />,
+    <Code2 key="fe" className="w-5 h-5 text-primary" />,
+    <ShieldCheck key="qa" className="w-5 h-5 text-primary" />,
     <Layers key="ux" className="w-5 h-5 text-primary" />,
   ]
 

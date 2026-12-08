@@ -17,18 +17,18 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Qulbi Khutsi Azzumi — Software Quality Assurance Enthusiast',
+  title: 'Qulbi Khutsi Azzumi — Frontend Developer & QA Enthusiast',
   description:
-    'Portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at State Polytechnic of Malang specializing in Software Quality Assurance, Playwright test automation, functional testing, and web development.',
+    'Portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at State Polytechnic of Malang specializing in Frontend Web Development (ReactJS, Next.js, Tailwind CSS) and Software Quality Assurance (Manual Testing & Playwright).',
   generator: 'Next.js',
   icons: {
     icon: '/navbar-logo.png',
     apple: '/navbar-logo.png',
   },
   openGraph: {
-    title: 'Qulbi Khutsi Azzumi — Software Quality Assurance Enthusiast',
+    title: 'Qulbi Khutsi Azzumi — Frontend Developer & QA Enthusiast',
     description:
-      'QA testing portfolio featuring Playwright & TypeScript automated testing, Black Box functional testing, bug reports, and full-stack software development projects.',
+      'Building user-friendly web applications and ensuring software quality through structured testing.',
     type: 'website',
   },
 }

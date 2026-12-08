@@ -49,7 +49,7 @@ export function QAProjectDetail({
   const labels =
     language === 'id'
       ? {
-          back: 'Kembali ke Portofolio',
+          back: 'Kembali ke Proyek Unggulan',
           repo: 'Buka Repositori GitHub',
           target: 'Target Aplikasi',
           placeholderNotice:
@@ -80,7 +80,7 @@ export function QAProjectDetail({
           otherCases: 'Studi Kasus QA Lainnya',
         }
       : {
-          back: 'Back to Portfolio',
+          back: 'Back to Featured Projects',
           repo: 'View GitHub Repository',
           target: 'Target URL',
           placeholderNotice:
@@ -123,7 +123,7 @@ export function QAProjectDetail({
       {/* Top navigation & Header */}
       <div className="space-y-6">
         <Link
-          href="/#qa-projects"
+          href="/#projects"
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />

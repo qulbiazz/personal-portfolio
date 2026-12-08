@@ -3,21 +3,23 @@
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { ClipboardCheck, Wrench, Code2, Sparkles } from 'lucide-react'
+import { Code2, ShieldCheck } from 'lucide-react'
 
 export function Skills() {
   const { ref, isVisible } = useScrollAnimation()
   const { t } = usePortfolioContext()
 
   const categoryIcons: Record<string, React.ReactNode> = {
-    testing: <ClipboardCheck className="w-5 h-5 text-primary" />,
-    tools: <Wrench className="w-5 h-5 text-primary" />,
-    technical: <Code2 className="w-5 h-5 text-primary" />,
-    supporting: <Sparkles className="w-5 h-5 text-primary" />,
+    frontend: <Code2 className="w-5 h-5 text-primary" />,
+    qa: <ShieldCheck className="w-5 h-5 text-primary" />,
   }
 
   return (
-    <section id="skills" ref={ref} className="py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border">
+    <section
+      id="skills"
+      ref={ref}
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border"
+    >
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -47,19 +49,19 @@ export function Skills() {
             </p>
           </div>
 
-          {/* 4 Visual Categories Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* 2 Primary Skill Categories: Frontend Development & Quality Assurance */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {t.skills.categories.map((category) => (
               <div
                 key={category.id}
-                className="p-6 rounded-2xl bg-card border border-border hover:border-primary/30 transition-colors flex flex-col justify-between gap-5 shadow-xs"
+                className="p-6 sm:p-7 rounded-2xl bg-card border border-border hover:border-primary/35 transition-colors flex flex-col justify-between gap-6 shadow-xs"
               >
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                       {categoryIcons[category.id] || <Code2 className="w-5 h-5 text-primary" />}
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-foreground">
+                    <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
                       {category.title}
                     </h3>
                   </div>
@@ -68,11 +70,11 @@ export function Skills() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-border/60">
                   {category.items.map((item) => (
                     <span
                       key={item}
-                      className="text-xs font-medium px-3 py-1.5 rounded-lg bg-muted/70 text-foreground border border-border hover:border-primary/35 transition-colors"
+                      className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-muted/70 text-foreground border border-border hover:border-primary/35 transition-colors"
                     >
                       {item}
                     </span>

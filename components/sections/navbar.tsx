@@ -19,12 +19,13 @@ export function Navbar() {
 
   const { language, setLanguage, theme, setTheme, t } = usePortfolioContext()
 
-  const navItems = [
+  const navItems: { label: string; href: string; isRoute?: boolean }[] = [
     { label: t.nav.about, href: 'about' },
     { label: t.nav.skills, href: 'skills' },
-    { label: t.nav.qaProjects, href: 'qa-projects' },
-    { label: t.nav.devProjects, href: 'dev-projects' },
+    { label: t.nav.projects, href: 'projects' },
     { label: t.nav.experience, href: 'experience' },
+    { label: t.nav.achievements, href: 'achievements' },
+    { label: t.nav.cv, href: '/cv', isRoute: true },
     { label: t.nav.contact, href: 'contact' },
   ]
 
@@ -35,7 +36,12 @@ export function Navbar() {
     restDelta: 0.001,
   })
 
-  const navigateToSection = (id: string) => {
+  const navigateToSection = (id: string, isRoute?: boolean) => {
+    if (isRoute) {
+      router.push(id)
+      setMobileMenuOpen(false)
+      return
+    }
     if (isHome) {
       smoothScrollToId(id)
     } else {
@@ -50,7 +56,9 @@ export function Navbar() {
 
       if (!isHome) {
         if (pathname.startsWith('/projects/')) {
-          setActiveSection('qa-projects')
+          setActiveSection('projects')
+        } else if (pathname === '/cv') {
+          setActiveSection('/cv')
         }
         return
       }
@@ -66,7 +74,7 @@ export function Navbar() {
 
     window.addEventListener('scroll', handleScroll)
 
-    const sections = ['about', 'skills', 'qa-projects', 'dev-projects', 'experience', 'contact']
+    const sections = ['about', 'skills', 'projects', 'experience', 'achievements', 'contact']
     const observers = isHome
       ? sections.map((id) => {
           const el = document.getElementById(id)
@@ -128,7 +136,7 @@ export function Navbar() {
                 className="hidden sm:block font-bold text-base text-foreground group-hover:text-primary transition-colors"
                 style={{ fontFamily: 'var(--font-instrument-serif)', fontStyle: 'italic' }}
               >
-                Qulbi.qa
+                Qulbi.dev
               </span>
             </button>
 
@@ -138,7 +146,7 @@ export function Navbar() {
                 <button
                   key={item.href}
                   type="button"
-                  onClick={() => navigateToSection(item.href)}
+                  onClick={() => navigateToSection(item.href, item.isRoute)}
                   className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     activeSection === item.href
                       ? 'text-primary'
@@ -267,7 +275,7 @@ export function Navbar() {
                   <button
                     key={item.href}
                     type="button"
-                    onClick={() => navigateToSection(item.href)}
+                    onClick={() => navigateToSection(item.href, item.isRoute)}
                     className={`text-left px-4 py-3 rounded-xl font-medium transition-colors cursor-pointer ${
                       activeSection === item.href
                         ? 'text-primary bg-primary/5'
