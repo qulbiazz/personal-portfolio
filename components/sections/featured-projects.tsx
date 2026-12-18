@@ -38,7 +38,7 @@ const featuredProjects: FeaturedProjectCard[] = [
     title: 'InLET',
     description:
       'Laboratory profile website and information management system for equipment borrowing, attendance logs, and spreadsheet exports.',
-    image: '/doc-project/inlet-profile.png',
+    image: '/doc-project/inlet-cover.jpg',
     imageAlt: 'InLET laboratory profile and information system interface',
     technologies: ['PHP', 'PostgreSQL', 'Tailwind CSS', 'JavaScript'],
     repoUrl: 'https://github.com/qulbiazz/KEL6_PBL_LAB_IS',
@@ -48,7 +48,7 @@ const featuredProjects: FeaturedProjectCard[] = [
     title: 'SIAKAD Automated Testing',
     description:
       'Cross-browser Playwright and TypeScript test suite verifying portal availability and navigation links across Chromium, Firefox, and WebKit.',
-    image: '/qa-evidence/siakad-terminal-run.png',
+    image: '/qa-evidence/siakad-cover.png',
     imageAlt: 'Playwright automated test execution terminal output for SIAKAD',
     technologies: ['Playwright', 'TypeScript', 'Automated Testing'],
     repoUrl: 'https://github.com/qulbiazz/playwright-siakad',
