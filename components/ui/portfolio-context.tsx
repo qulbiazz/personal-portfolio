@@ -19,7 +19,7 @@ const PortfolioContext = createContext<PortfolioContextType | undefined>(undefin
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   // Always use the same initial values on both server and client to prevent hydration mismatch
-  const [language, setLanguageState] = useState<Language>('en')
+  const [language, setLanguageState] = useState<Language>('id')
   const [theme, setThemeState] = useState<Theme>('light')
   const [mounted, setMounted] = useState(false)
 
@@ -29,10 +29,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     if (savedLang === 'en' || savedLang === 'id') {
       setLanguageState(savedLang)
     } else {
-      const browserLang = navigator.language.toLowerCase()
-      if (browserLang.startsWith('id')) {
-        setLanguageState('id')
-      }
+      setLanguageState('id')
     }
 
     const savedTheme = localStorage.getItem('portfolio-theme') as Theme

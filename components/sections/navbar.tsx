@@ -9,12 +9,12 @@ import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { Sun, Moon, Menu, X, Download } from 'lucide-react'
 
 const navItems: { label: string; href: string }[] = [
-  { label: 'Home', href: 'hero' },
-  { label: 'About', href: 'about' },
-  { label: 'Skills', href: 'skills' },
-  { label: 'Projects', href: 'projects' },
-  { label: 'Experience', href: 'experience' },
-  { label: 'Contact', href: 'contact' },
+  { label: 'Beranda', href: 'hero' },
+  { label: 'Tentang', href: 'about' },
+  { label: 'Keahlian', href: 'skills' },
+  { label: 'Proyek', href: 'projects' },
+  { label: 'Pengalaman', href: 'experience' },
+  { label: 'Kontak', href: 'contact' },
 ]
 
 export function Navbar() {
@@ -99,7 +99,7 @@ export function Navbar() {
   return (
     <header>
       <nav
-        aria-label="Primary Navigation"
+        aria-label="Navigasi Utama"
         className={`fixed top-0 w-full z-50 transition-colors duration-200 ${
           scrolled || !isHome
             ? 'backdrop-blur-md bg-background/90 border-b border-border'
@@ -152,7 +152,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="w-9 h-9 flex items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors shrink-0"
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-label={theme === 'dark' ? 'Ubah ke tema terang' : 'Ubah ke tema gelap'}
               >
                 {theme === 'dark' ? (
                   <Sun className="w-4 h-4" aria-hidden="true" />
@@ -166,7 +166,7 @@ export function Navbar() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-xs sm:text-sm shrink-0"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download CV</span>
+                <span>Unduh CV</span>
               </Link>
             </div>
 
@@ -176,7 +176,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-border bg-card text-foreground"
-                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-label={theme === 'dark' ? 'Ubah ke tema terang' : 'Ubah ke tema gelap'}
               >
                 {theme === 'dark' ? (
                   <Sun className="w-4 h-4" aria-hidden="true" />
@@ -188,7 +188,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="min-h-[44px] px-3 flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground text-xs font-medium"
-                aria-label="Toggle menu"
+                aria-label="Buka menu navigasi"
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? (
@@ -233,7 +233,7 @@ export function Navbar() {
                   className="mt-2 w-full min-h-[44px] bg-primary text-primary-foreground font-medium rounded-md text-sm inline-flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download CV</span>
+                  <span>Unduh CV</span>
                 </Link>
               </div>
             </motion.div>

@@ -83,7 +83,7 @@ const cvId: CvData = {
   portfolio: 'qulbi-portfolio.vercel.app',
   portfolioUrl: 'https://qulbi-portfolio.vercel.app/',
   drivePdfUrl:
-    'https://drive.google.com/file/d/1tqe07SQL3r1nbEI7wyt5MoyFdGjOkv-q/view?usp=sharing',
+    'https://drive.google.com/file/d/10cQTvmhkfXdrL-0ZT1IREZuhCMk8eRT2/view?usp=sharing',
   headlines: {
     all: 'Software Engineer | Full-Stack, Machine Learning & Quality Assurance',
     fullstack: 'Software Engineer — Full-Stack Web, Mobile & Machine Learning',

@@ -17,9 +17,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'agelens',
     title: 'AgeLens',
     description:
-      'Web application for child profile management and camera-based age verification, integrating Next.js, Laravel REST API, and FastAPI.',
+      'Aplikasi web untuk pengelolaan profil anak dan verifikasi usia berbasis kamera yang mengintegrasikan Next.js, REST API Laravel, dan FastAPI.',
     image: '/doc-project/agelens-overview.jpg',
-    imageAlt: 'AgeLens application architecture and facial age verification overview',
+    imageAlt: 'Tampilan beranda AgeLens dan alur verifikasi usia berbasis wajah',
     technologies: ['Next.js', 'TypeScript', 'Laravel', 'FastAPI', 'OpenCV'],
     repoUrl: 'https://github.com/qulbiazz/AgeLens',
   },
@@ -27,9 +27,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'lokachara',
     title: 'Lokachara',
     description:
-      'Tourism booking platform with real-time seat quota reservation workflows, automated HTML invoices, and a Filament admin dashboard.',
+      'Platform pemesanan wisata dengan alur reservasi kuota kursi secara langsung, faktur HTML otomatis, dan dasbor pengelolaan Filament.',
     image: '/doc-project/lokachara-travel.png',
-    imageAlt: 'Lokachara tourism booking platform interface',
+    imageAlt: 'Tampilan platform pemesanan wisata Lokachara',
     technologies: ['Laravel', 'PHP', 'Filament', 'MySQL', 'Tailwind CSS'],
     repoUrl: 'https://github.com/qulbiazz/trip_web',
   },
@@ -37,9 +37,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'inlet',
     title: 'InLET',
     description:
-      'Laboratory profile website and information management system for equipment borrowing, attendance logs, and spreadsheet exports.',
+      'Website profil laboratorium dan sistem informasi manajemen untuk peminjaman alat, catatan absensi, serta ekspor data.',
     image: '/doc-project/inlet-cover.jpg',
-    imageAlt: 'InLET laboratory profile and information system interface',
+    imageAlt: 'Tampilan website profil laboratorium dan sistem informasi InLET',
     technologies: ['PHP', 'PostgreSQL', 'Tailwind CSS', 'JavaScript'],
     repoUrl: 'https://github.com/qulbiazz/KEL6_PBL_LAB_IS',
   },
@@ -47,9 +47,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'hoaxcheck',
     title: 'HoaxCheck Mobile',
     description:
-      'Flutter mobile application paired with a Python NLP backend to classify Indonesian news claims as potential hoax or valid information.',
+      'Aplikasi mobile Flutter yang terhubung dengan backend NLP Python untuk mengklasifikasikan klaim berita berbahasa Indonesia sebagai indikasi hoaks atau valid.',
     image: '/doc-project/hoaxcheck-mobile.png',
-    imageAlt: 'HoaxCheck Mobile application screens for home, hoax detection, and history',
+    imageAlt: 'Tampilan aplikasi mobile HoaxCheck untuk beranda, deteksi hoaks, dan riwayat',
     technologies: ['Flutter', 'Dart', 'Python', 'TF-IDF', 'SVM'],
     repoUrl: 'https://github.com/qulbiazz/HoaxCheck',
   },
@@ -57,9 +57,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'hoaxcheck-web',
     title: 'HoaxCheck Web (Machine Learning)',
     description:
-      'Web-based NLP classification interface powered by TF-IDF, Logistic Regression, and SVM to evaluate Indonesian news text.',
+      'Antarmuka web klasifikasi NLP berbasis TF-IDF, Logistic Regression, dan SVM untuk mengevaluasi keabsahan teks berita berbahasa Indonesia.',
     image: '/doc-project/hoaxcheck-web.jpg',
-    imageAlt: 'HoaxCheck Web Machine Learning Studio dashboard and live inference panel',
+    imageAlt: 'Tampilan dasbor Studio ML HoaxCheck Web dan panel inferensi langsung',
     technologies: ['Python', 'Scikit-learn', 'TF-IDF', 'Logistic Regression', 'SVM'],
     repoUrl: 'https://github.com/M-Aqilaz/HoaxCheckML',
   },
@@ -67,9 +67,9 @@ const featuredProjects: FeaturedProjectCard[] = [
     slug: 'siakad-automated-testing',
     title: 'SIAKAD Automated Testing',
     description:
-      'Cross-browser Playwright and TypeScript test suite verifying portal availability and navigation links across Chromium, Firefox, and WebKit.',
+      'Rangkaian pengujian otomatis lintas browser menggunakan Playwright dan TypeScript untuk memverifikasi ketersediaan portal dan tautan navigasi.',
     image: '/qa-evidence/siakad-cover.png',
-    imageAlt: 'Playwright automated test execution terminal output for SIAKAD',
+    imageAlt: 'Tampilan portal SIAKAD Politeknik Negeri Malang yang diuji dengan Playwright',
     technologies: ['Playwright', 'TypeScript', 'Automated Testing'],
     repoUrl: 'https://github.com/qulbiazz/playwright-siakad',
   },
@@ -83,9 +83,9 @@ export function FeaturedProjects() {
     >
       <div className="max-w-5xl mx-auto space-y-10">
         <div className="space-y-1.5">
-          <p className="font-mono text-xs text-muted-foreground">03 / Featured Projects</p>
+          <p className="font-mono text-xs text-muted-foreground">03 / Proyek Unggulan</p>
           <h2 className="font-heading text-3xl sm:text-4xl tracking-tight text-foreground">
-            Selected <span className="italic text-primary">Work</span>
+            Karya <span className="italic text-primary">Pilihan</span>
           </h2>
         </div>
 
@@ -107,7 +107,7 @@ export function FeaturedProjects() {
                   />
                 ) : (
                   <span className="font-mono text-xs text-muted-foreground px-4 text-center">
-                    Screenshot pending ({project.title})
+                    Tangkapan layar belum tersedia ({project.title})
                   </span>
                 )}
               </div>
@@ -143,7 +143,7 @@ export function FeaturedProjects() {
                       className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity"
                     >
                       <Globe className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Live Demo</span>
+                      <span>Demo Langsung</span>
                     </a>
                   )}
                   {project.repoUrl && (
@@ -154,7 +154,7 @@ export function FeaturedProjects() {
                       className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md border border-border bg-background text-foreground text-xs font-medium hover:border-foreground/40 transition-colors"
                     >
                       <FolderGit2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Source Code</span>
+                      <span>Kode Sumber</span>
                       <ExternalLink className="w-3 h-3 text-muted-foreground" aria-hidden="true" />
                     </a>
                   )}
@@ -162,7 +162,7 @@ export function FeaturedProjects() {
                     href={`/projects/${project.slug}`}
                     className="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity ml-auto"
                   >
-                    Case Study
+                    Studi Kasus
                   </Link>
                 </div>
               </div>

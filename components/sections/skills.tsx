@@ -12,11 +12,11 @@ const skillGroups = [
     items: ['Laravel', 'PHP', 'Node.js', 'REST API'],
   },
   {
-    title: 'Database',
+    title: 'Basis Data',
     items: ['PostgreSQL', 'MySQL'],
   },
   {
-    title: 'Tools',
+    title: 'Alat',
     items: ['Git', 'GitHub', 'Postman', 'Playwright'],
   },
 ]
@@ -29,9 +29,9 @@ export function Skills() {
     >
       <div className="max-w-5xl mx-auto space-y-10">
         <div className="space-y-1.5">
-          <p className="font-mono text-xs text-muted-foreground">02 / Technical Skills</p>
+          <p className="font-mono text-xs text-muted-foreground">02 / Keahlian Teknis</p>
           <h2 className="font-heading text-3xl sm:text-4xl tracking-tight text-foreground">
-            Core <span className="italic text-primary">Stack</span>
+            Teknologi <span className="italic text-primary">Utama</span>
           </h2>
         </div>
 

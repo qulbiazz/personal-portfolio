@@ -21,7 +21,7 @@ export function Hero() {
             </h1>
 
             <p className="text-base sm:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-              Building reliable web applications with modern technologies.
+              Membangun aplikasi web yang andal dengan teknologi modern.
             </p>
 
             <div className="flex flex-wrap gap-3 items-center">
@@ -30,7 +30,7 @@ export function Hero() {
                 onClick={() => smoothScrollToId('projects')}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-sm"
               >
-                View Projects
+                Lihat Proyek
               </button>
 
               <button
@@ -38,7 +38,7 @@ export function Hero() {
                 onClick={() => smoothScrollToId('contact')}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 border border-foreground/25 bg-card text-foreground font-medium rounded-md hover:border-foreground/50 transition-colors text-sm"
               >
-                Contact Me
+                Hubungi Saya
               </button>
             </div>
           </div>
@@ -48,7 +48,7 @@ export function Hero() {
             <div className="w-48 sm:w-56 md:w-full max-w-[260px] aspect-square rounded-lg overflow-hidden border border-border bg-secondary">
               <img
                 src="/profile.jpg"
-                alt="Portrait of Qulbi Khutsi Azzumi"
+                alt="Foto profil Qulbi Khutsi Azzumi"
                 width={360}
                 height={360}
                 fetchPriority="high"

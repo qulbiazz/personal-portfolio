@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: 'Qulbi Khutsi Azzumi | Software Engineer',
   description:
-    'Software Engineer portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at Politeknik Negeri Malang building full-stack web & mobile applications, machine learning systems, and automated software testing.',
+    'Portofolio Software Engineer Qulbi Khutsi Azzumi, mahasiswa Teknik Informatika di Politeknik Negeri Malang yang membangun aplikasi web dan mobile full-stack, sistem machine learning, serta pengujian perangkat lunak otomatis.',
   generator: 'Next.js',
   icons: {
     icon: '/navbar-logo.png',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Qulbi Khutsi Azzumi | Software Engineer',
     description:
-      'Engineering Digital Solutions Through Code, Logic, and Innovation. Full-Stack Development, Machine Learning, and Software Quality Assurance.',
+      'Membangun aplikasi web yang andal dengan teknologi modern: pengembangan full-stack, machine learning, dan penjaminan mutu perangkat lunak.',
     type: 'website',
   },
 }
@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
@@ -56,7 +56,7 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
         >
-          Skip to main content
+          Langsung ke konten utama
         </a>
         <PortfolioProvider>{children}</PortfolioProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

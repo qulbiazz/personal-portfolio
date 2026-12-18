@@ -25,10 +25,10 @@ export function Footer() {
         {/* Heading & Primary CTA */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <p className="font-mono text-xs text-muted-foreground">05 / Contact</p>
+            <p className="font-mono text-xs text-muted-foreground">05 / Kontak</p>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tight text-foreground">
-              Have a project or opportunity in mind?{' '}
-              <span className="italic text-primary">Let&apos;s connect.</span>
+              Punya proyek atau peluang kerja sama?{' '}
+              <span className="italic text-primary">Mari terhubung.</span>
             </h2>
           </div>
 
@@ -37,7 +37,7 @@ export function Footer() {
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity shrink-0 self-start md:self-auto"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
-            <span>Send Email</span>
+            <span>Kirim Email</span>
           </a>
         </div>
 
@@ -57,7 +57,7 @@ export function Footer() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              aria-label="Copy email address"
+              aria-label="Salin alamat email"
               className="inline-flex items-center gap-1 min-h-[44px] px-2.5 py-2 rounded-md border border-border bg-card text-xs font-mono text-foreground hover:border-foreground/40 transition-colors shrink-0"
             >
               {copied ? (
@@ -65,7 +65,7 @@ export function Footer() {
               ) : (
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
+              <span>{copied ? 'Tersalin' : 'Salin'}</span>
             </button>
           </div>
 
@@ -111,7 +111,7 @@ export function Footer() {
           <div className="py-5 sm:pl-5 space-y-1">
             <p className="font-mono text-xs text-muted-foreground flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-              <span>Location</span>
+              <span>Lokasi</span>
             </p>
             <p className="text-sm font-medium text-foreground">Malang, Indonesia</p>
           </div>
