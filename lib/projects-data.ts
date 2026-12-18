@@ -99,6 +99,7 @@ const softwareProjectsEn: SoftwareProject[] = [
     filterGroup: 'ml',
     role: 'Mobile & Machine Learning Developer',
     period: '2025 – 2026',
+    thumbnail: '/doc-project/hoaxcheck-mobile.png',
     overview:
       'HoaxCheck is a mobile application built with Flutter and a Python NLP backend that analyzes Indonesian textual news or claims to classify whether content is potentially misleading or hoax.',
     problemStatement:
@@ -125,13 +126,68 @@ const softwareProjectsEn: SoftwareProject[] = [
       'TF-IDF text vectorization and supervised classification using Logistic Regression and SVM.',
       'Clear classification output indicating potential hoax vs. verified/valid news indicators.',
     ],
-    uiScreenshots: [],
+    uiScreenshots: [
+      {
+        src: '/doc-project/hoaxcheck-mobile.png',
+        caption: 'HoaxCheck Mobile screens: Home, Hoax Detection input, and Verification History.',
+      },
+    ],
     personalContribution: [
       'Developed the Flutter mobile application interface and request/response integration.',
       'Implemented text preprocessing, TF-IDF feature extraction, and Logistic Regression & SVM classification workflows in Python.',
     ],
+    repoUrl: 'https://github.com/qulbiazz/HoaxCheck',
     liveDemoNote:
       'Academic machine learning & mobile development project; run locally without a public hosted endpoint.',
+  },
+  {
+    slug: 'hoaxcheck-web',
+    order: 'PROJECT 02B',
+    title: 'HoaxCheck Web (Machine Learning)',
+    tagline:
+      'A web-based NLP classification application that analyzes Indonesian news text to detect potential hoax content.',
+    category: 'Machine Learning / Web Application',
+    filterGroup: 'ml',
+    role: 'Web & Machine Learning Developer',
+    period: '2025 – 2026',
+    thumbnail: '/doc-project/hoaxcheck-web.jpg',
+    overview:
+      'HoaxCheck Web is a web interface paired with a Python NLP classification pipeline that analyzes Indonesian news headlines or claims to classify whether content is potentially misleading or hoax.',
+    problemStatement:
+      'Verifying suspicious news snippets shared online requires a fast, accessible browser tool backed by an automated text classification model.',
+    objectives: [
+      'Preprocess Indonesian news text and extract features using TF-IDF vectorization.',
+      'Train and serve supervised Logistic Regression and Support Vector Machine (SVM) models via a web API.',
+      'Provide a clean browser interface for submitting text claims and inspecting classification predictions.',
+    ],
+    solution:
+      'Connected a web frontend to a Python NLP classification service using TF-IDF feature extraction and Logistic Regression / SVM models.',
+    technologyStack: [
+      'Python',
+      'Scikit-learn',
+      'TF-IDF',
+      'Logistic Regression',
+      'SVM',
+      'Pandas',
+    ],
+    mainFeatures: [
+      'Browser-based text submission form for testing news headlines or article excerpts.',
+      'Server-side TF-IDF text preprocessing and supervised ML classification.',
+      'Clear prediction output distinguishing potential hoax vs. valid news indicators.',
+    ],
+    uiScreenshots: [
+      {
+        src: '/doc-project/hoaxcheck-web.jpg',
+        caption: 'HoaxCheck Web Studio ML dashboard for live news text verification and model inference.',
+      },
+    ],
+    personalContribution: [
+      'Built the text preprocessing pipeline, TF-IDF vectorization, and Logistic Regression & SVM models in Python.',
+      'Integrated the web interface with the Python ML classification endpoint.',
+    ],
+    repoUrl: 'https://github.com/M-Aqilaz/HoaxCheckML',
+    liveDemoNote:
+      'Academic machine learning & web project; run locally without a public hosted endpoint.',
   },
   {
     slug: 'lokachara',
@@ -309,6 +365,34 @@ const softwareProjectsId: SoftwareProject[] = [
   },
   {
     ...softwareProjectsEn[2],
+    role: 'Pengembang Web & Machine Learning',
+    tagline:
+      'Aplikasi web klasifikasi NLP yang menganalisis teks berita berbahasa Indonesia untuk mendeteksi potensi hoaks.',
+    overview:
+      'HoaxCheck Web adalah antarmuka web yang terhubung dengan pipeline klasifikasi NLP Python untuk menganalisis judul atau klaim berita berbahasa Indonesia dan mendeteksi potensi konten hoaks.',
+    problemStatement:
+      'Memverifikasi potongan berita mencurigakan yang beredar online membutuhkan alat berbasis browser yang cepat dan didukung model klasifikasi teks otomatis.',
+    objectives: [
+      'Melakukan prapemrosesan teks berita Indonesia dan ekstraksi fitur menggunakan vektorisasi TF-IDF.',
+      'Melatih serta menyajikan model Logistic Regression dan Support Vector Machine (SVM) melalui API web.',
+      'Menyediakan antarmuka browser yang ringkas untuk mengirim teks klaim dan melihat hasil prediksi.',
+    ],
+    solution:
+      'Menghubungkan frontend web dengan layanan klasifikasi NLP Python menggunakan ekstraksi fitur TF-IDF dan model Logistic Regression / SVM.',
+    mainFeatures: [
+      'Form input berbasis browser untuk menguji judul berita atau kutipan artikel.',
+      'Prapemrosesan teks TF-IDF dan klasifikasi ML terawasi di sisi server.',
+      'Keluaran prediksi yang jelas untuk membedakan indikasi hoaks dan berita valid.',
+    ],
+    personalContribution: [
+      'Membangun pipeline prapemrosesan teks, vektorisasi TF-IDF, dan model Logistic Regression & SVM di Python.',
+      'Mengintegrasikan antarmuka web dengan endpoint klasifikasi ML Python.',
+    ],
+    liveDemoNote:
+      'Proyek akademik machine learning & web; dijalankan secara lokal tanpa endpoint publik.',
+  },
+  {
+    ...softwareProjectsEn[3],
     role: 'Project Manager & Kontributor Full-Stack',
     tagline:
       'Platform pemesanan wisata dan travel dengan manajemen pemesanan serta fungsionalitas administratif.',
@@ -344,7 +428,7 @@ const softwareProjectsId: SoftwareProject[] = [
       'Proyek PBL akademik yang dijalankan di server lokal Laragon; tidak ada URL live demo publik.',
   },
   {
-    ...softwareProjectsEn[3],
+    ...softwareProjectsEn[4],
     role: 'Project Manager & Kontributor Full-Stack',
     tagline:
       'Sistem informasi dan profil laboratorium dengan fungsionalitas peminjaman alat dan buku tamu.',

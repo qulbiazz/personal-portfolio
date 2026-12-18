@@ -16,6 +16,15 @@ const engineeringExperiences: ExperienceItem[] = [
     ],
   },
   {
+    role: 'Mobile & Machine Learning Developer (HoaxCheck)',
+    organization: 'Politeknik Negeri Malang',
+    period: '2025 - 2026',
+    bullets: [
+      'Implemented Indonesian text preprocessing, TF-IDF vectorization, and Logistic Regression / SVM classifiers in Python.',
+      'Built the Flutter mobile interface and web ML integration for submitting claims and displaying classification outputs.',
+    ],
+  },
+  {
     role: 'Project Manager & Full-Stack Contributor (Lokachara)',
     organization: 'Politeknik Negeri Malang',
     period: '2025 - 2026',

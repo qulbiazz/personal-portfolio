@@ -5,7 +5,7 @@ interface FeaturedProjectCard {
   slug: string
   title: string
   description: string
-  image: string
+  image?: string
   imageAlt: string
   technologies: string[]
   repoUrl?: string
@@ -44,6 +44,26 @@ const featuredProjects: FeaturedProjectCard[] = [
     repoUrl: 'https://github.com/qulbiazz/KEL6_PBL_LAB_IS',
   },
   {
+    slug: 'hoaxcheck',
+    title: 'HoaxCheck Mobile',
+    description:
+      'Flutter mobile application paired with a Python NLP backend to classify Indonesian news claims as potential hoax or valid information.',
+    image: '/doc-project/hoaxcheck-mobile.png',
+    imageAlt: 'HoaxCheck Mobile application screens for home, hoax detection, and history',
+    technologies: ['Flutter', 'Dart', 'Python', 'TF-IDF', 'SVM'],
+    repoUrl: 'https://github.com/qulbiazz/HoaxCheck',
+  },
+  {
+    slug: 'hoaxcheck-web',
+    title: 'HoaxCheck Web (Machine Learning)',
+    description:
+      'Web-based NLP classification interface powered by TF-IDF, Logistic Regression, and SVM to evaluate Indonesian news text.',
+    image: '/doc-project/hoaxcheck-web.jpg',
+    imageAlt: 'HoaxCheck Web Machine Learning Studio dashboard and live inference panel',
+    technologies: ['Python', 'Scikit-learn', 'TF-IDF', 'Logistic Regression', 'SVM'],
+    repoUrl: 'https://github.com/M-Aqilaz/HoaxCheckML',
+  },
+  {
     slug: 'siakad-automated-testing',
     title: 'SIAKAD Automated Testing',
     description:
@@ -76,14 +96,20 @@ export function FeaturedProjects() {
               className="flex flex-col rounded-lg border border-border bg-card overflow-hidden"
             >
               {/* Consistent 16:10 Project Screenshot (uncropped) */}
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary/40">
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  width={800}
-                  height={500}
-                  className="w-full h-full object-contain"
-                />
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary/40 flex items-center justify-center">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={800}
+                    height={500}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <span className="font-mono text-xs text-muted-foreground px-4 text-center">
+                    Screenshot pending ({project.title})
+                  </span>
+                )}
               </div>
 
               {/* Card Body */}
