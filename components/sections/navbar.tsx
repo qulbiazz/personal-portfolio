@@ -8,6 +8,15 @@ import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { Sun, Moon, Menu, X, Download } from 'lucide-react'
 
+const navItems: { label: string; href: string }[] = [
+  { label: 'Home', href: 'hero' },
+  { label: 'About', href: 'about' },
+  { label: 'Skills', href: 'skills' },
+  { label: 'Projects', href: 'projects' },
+  { label: 'Experience', href: 'experience' },
+  { label: 'Contact', href: 'contact' },
+]
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -17,16 +26,7 @@ export function Navbar() {
   const router = useRouter()
   const isHome = pathname === '/'
 
-  const { language, setLanguage, theme, setTheme, t } = usePortfolioContext()
-
-  const navItems: { label: string; href: string }[] = [
-    { label: t.nav.home, href: 'hero' },
-    { label: t.nav.about, href: 'about' },
-    { label: t.nav.skills, href: 'skills' },
-    { label: t.nav.projects, href: 'projects' },
-    { label: t.nav.experience, href: 'experience' },
-    { label: t.nav.contact, href: 'contact' },
-  ]
+  const { theme, setTheme } = usePortfolioContext()
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
@@ -108,7 +108,7 @@ export function Navbar() {
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Editorial Wordmark */}
+            {/* Brand */}
             <button
               type="button"
               onClick={() => navigateToSection('hero')}
@@ -117,7 +117,6 @@ export function Navbar() {
               <span className="font-heading text-xl sm:text-2xl text-foreground group-hover:text-primary transition-colors">
                 Qulbi Azzumi
               </span>
-              <span className="font-mono text-[11px] text-muted-foreground">.dev</span>
             </button>
 
             {/* Desktop Nav Links */}
@@ -149,41 +148,6 @@ export function Navbar() {
 
             {/* Desktop Controls */}
             <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-              {/* Language Segmented Control */}
-              <div
-                role="group"
-                aria-label="Language"
-                className="flex items-center border border-border bg-secondary/70 p-0.5 rounded-md text-xs font-mono font-medium select-none"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLanguage('id')}
-                  aria-pressed={language === 'id'}
-                  aria-label="Switch to Indonesian"
-                  className={`px-2.5 py-1 rounded-sm transition-colors ${
-                    language === 'id'
-                      ? 'bg-background text-foreground shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  ID
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage('en')}
-                  aria-pressed={language === 'en'}
-                  aria-label="Switch to English"
-                  className={`px-2.5 py-1 rounded-sm transition-colors ${
-                    language === 'en'
-                      ? 'bg-background text-foreground shadow-2xs'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-
-              {/* Theme Toggle */}
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -197,17 +161,16 @@ export function Navbar() {
                 )}
               </button>
 
-              {/* CV Link */}
               <Link
                 href="/cv"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-xs sm:text-sm shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-xs sm:text-sm shrink-0"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t.nav.cv}</span>
+                <span>Download CV</span>
               </Link>
             </div>
 
-            {/* Mobile & Tablet Controls (44x44px minimum tap targets) */}
+            {/* Mobile Controls */}
             <div className="lg:hidden flex items-center gap-1.5">
               <button
                 type="button"
@@ -220,14 +183,6 @@ export function Navbar() {
                 ) : (
                   <Moon className="w-4 h-4" aria-hidden="true" />
                 )}
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
-                className="min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center rounded-md border border-border bg-card text-xs font-mono font-semibold text-foreground"
-                aria-label="Toggle language"
-              >
-                {language === 'en' ? 'EN' : 'ID'}
               </button>
               <button
                 type="button"
@@ -278,7 +233,7 @@ export function Navbar() {
                   className="mt-2 w-full min-h-[44px] bg-primary text-primary-foreground font-medium rounded-md text-sm inline-flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>{t.nav.cv}</span>
+                  <span>Download CV</span>
                 </Link>
               </div>
             </motion.div>
