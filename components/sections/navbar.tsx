@@ -3,10 +3,10 @@
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
+import { getCvData } from '@/lib/cv-data'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { Sun, Moon, Menu, X, Download } from 'lucide-react'
+import { Sun, Moon, Menu, X, ExternalLink } from 'lucide-react'
 
 const navItems: { label: string; href: string }[] = [
   { label: 'Beranda', href: 'hero' },
@@ -161,13 +161,15 @@ export function Navbar() {
                 )}
               </button>
 
-              <Link
-                href="/cv"
+              <a
+                href={getCvData('id').drivePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-xs sm:text-sm shrink-0"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Unduh CV</span>
-              </Link>
+                <span>Lihat CV</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
 
             {/* Mobile Controls */}
@@ -227,14 +229,16 @@ export function Navbar() {
                     {item.label}
                   </button>
                 ))}
-                <Link
-                  href="/cv"
+                <a
+                  href={getCvData('id').drivePdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
                   className="mt-2 w-full min-h-[44px] bg-primary text-primary-foreground font-medium rounded-md text-sm inline-flex items-center justify-center gap-2"
                 >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Unduh CV</span>
-                </Link>
+                  <span>Lihat CV</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
             </motion.div>
           )}
