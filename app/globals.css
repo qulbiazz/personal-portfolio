@@ -5,22 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-instrument-serif);
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
-  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-heading: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist-sans), 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback', monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,114 +26,57 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
 }
 
-/* ============= LIGHT MODE ============= */
+/* ============= LIGHT MODE (Editorial Paper Default) ============= */
 :root {
   color-scheme: light;
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  --background: #FAF8F5;
+  --foreground: #141413;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #141413;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #3B82F6;
+  --popover-foreground: #141413;
+  --primary: #B84A27;
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #475569;
-  --accent: #3B82F6;
+  --secondary: #F2EFE9;
+  --secondary-foreground: #141413;
+  --muted: #F2EFE9;
+  --muted-foreground: #52524E;
+  --accent: #B84A27;
   --accent-foreground: #FFFFFF;
-  --destructive: #EF4444;
-  --border: #E2E8F0;
-  --input: #F1F5F9;
-  --ring: #3B82F6;
-  --chart-1: #3B82F6;
-  --chart-2: #06B6D4;
-  --chart-3: #60A5FA;
-  --chart-4: #2563EB;
-  --chart-5: #1D4ED8;
-  --grid-color: rgba(15, 23, 42, 0.06);
-  --radius: 0.75rem;
-  --sidebar: #F8FAFC;
-  --sidebar-foreground: #0F172A;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #3B82F6;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #E2E8F0;
-  --sidebar-ring: #3B82F6;
+  --destructive: #C92A2A;
+  --border: #E3DFD7;
+  --input: #F2EFE9;
+  --ring: #B84A27;
+  --radius: 0.5rem;
 }
 
-/* ============= DARK MODE (Default Developer Aesthetic) ============= */
+/* ============= DARK MODE (Editorial Charcoal) ============= */
 .dark {
   color-scheme: dark;
-  --background: #0B0D12;
-  --foreground: #F5F7FA;
-  --card: #171C27;
-  --card-foreground: #F5F7FA;
-  --popover: #171C27;
-  --popover-foreground: #F5F7FA;
-  --primary: #3B82F6;
-  --primary-foreground: #FFFFFF;
-  --secondary: #121620;
-  --secondary-foreground: #F5F7FA;
-  --muted: #121620;
-  --muted-foreground: #9AA4B2;
-  --accent: #3B82F6;
-  --accent-foreground: #FFFFFF;
+  --background: #121211;
+  --foreground: #F3F1EC;
+  --card: #1A1A18;
+  --card-foreground: #F3F1EC;
+  --popover: #1A1A18;
+  --popover-foreground: #F3F1EC;
+  --primary: #E06D44;
+  --primary-foreground: #121211;
+  --secondary: #222220;
+  --secondary-foreground: #F3F1EC;
+  --muted: #222220;
+  --muted-foreground: #A8A59E;
+  --accent: #E06D44;
+  --accent-foreground: #121211;
   --destructive: #EF4444;
-  --border: #252D3A;
-  --input: #121620;
-  --ring: #3B82F6;
-  --chart-1: #3B82F6;
-  --chart-2: #06B6D4;
-  --chart-3: #60A5FA;
-  --chart-4: #2563EB;
-  --chart-5: #1D4ED8;
-  --grid-color: rgba(59, 130, 246, 0.08);
-  --sidebar: #0B0D12;
-  --sidebar-foreground: #F5F7FA;
-  --sidebar-primary: #3B82F6;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #3B82F6;
-  --sidebar-accent-foreground: #FFFFFF;
-  --sidebar-border: #252D3A;
-  --sidebar-ring: #3B82F6;
-}
-
-/* ============= ANIMATIONS ============= */
-@keyframes floating {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  --border: #2C2B28;
+  --input: #222220;
+  --ring: #E06D44;
 }
 
 /* ============= BASE STYLES ============= */
@@ -156,98 +86,57 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    @apply border-border;
   }
   html {
     @apply font-sans;
   }
-  div, section, header, nav, button, a, span, p, h1, h2, h3, h4, h5, h6, ul, li, svg, input, canvas {
-    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, fill 0.4s ease, stroke 0.4s ease, box-shadow 0.4s ease;
-  }
-}
-
-/* ============= FONT IMPORT (Instrument Serif via link tag in layout) ============= */
-.font-serif-display {
-  font-family: 'Instrument Serif', serif;
-}
-
-/* ============= UTILITY CLASSES ============= */
-.text-gradient {
-  background: linear-gradient(135deg, #3B82F6, #06B6D4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.section-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-}
-
-/* ============= PRINT / SAVE AS PDF STYLES ============= */
-@media print {
-  @page {
-    size: A4;
-    margin: 12mm 14mm;
-  }
-
-  html,
   body {
-    background: #ffffff !important;
-    color: #111111 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    @apply bg-background text-foreground;
   }
 
-  header,
-  nav {
-    display: none !important;
+  /* R-39: Pointer cursor on enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']) {
+    cursor: pointer;
   }
 
-  .cv-print-sheet {
-    background: #ffffff !important;
-    color: #111111 !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 
-  .cv-print-sheet * {
-    color: #111111 !important;
-    border-color: #d4d4d8 !important;
-  }
-
-  .cv-print-sheet .cv-accent-text {
-    color: #2563eb !important;
-  }
-
-  .cv-print-avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  /* R-32: High-contrast keyboard focus indicator in both themes */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-.nav-link-active {
-  color: #3B82F6;
-}
-
-/* Subtle noise grain */
-.grain-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.font-serif-display {
+  font-family: var(--font-heading);
 }

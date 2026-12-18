@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { Sun, Moon, Menu, X, Download, Terminal } from 'lucide-react'
+import { Sun, Moon, Menu, X, Download } from 'lucide-react'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -30,7 +30,7 @@ export function Navbar() {
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
     restDelta: 0.001,
   })
@@ -46,7 +46,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      setScrolled(window.scrollY > 40)
 
       if (!isHome) {
         if (pathname.startsWith('/projects/')) {
@@ -64,7 +64,7 @@ export function Navbar() {
       }
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact']
     const observers = isHome
@@ -98,99 +98,88 @@ export function Navbar() {
 
   return (
     <header>
-      <motion.nav
-        initial={{ opacity: 0, y: -16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+      <nav
         aria-label="Primary Navigation"
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 w-full z-50 transition-colors duration-200 ${
           scrolled || !isHome
-            ? 'backdrop-blur-xl bg-background/90 border-b border-border shadow-xs'
-            : 'bg-transparent'
+            ? 'backdrop-blur-md bg-background/90 border-b border-border'
+            : 'bg-background/80 border-b border-transparent'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Brand */}
+            {/* Editorial Wordmark */}
             <button
               type="button"
               onClick={() => navigateToSection('hero')}
-              className="flex items-center gap-2.5 cursor-pointer group shrink-0"
+              className="flex items-baseline gap-1.5 group shrink-0 min-h-[44px] py-2"
             >
-              <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
-                <Terminal className="w-4 h-4" />
-              </div>
-              <span className="font-mono font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors">
-                qulbi<span className="text-primary">.dev</span>
+              <span className="font-heading text-xl sm:text-2xl text-foreground group-hover:text-primary transition-colors">
+                Qulbi Azzumi
               </span>
+              <span className="font-mono text-[11px] text-muted-foreground">.dev</span>
             </button>
 
             {/* Desktop Nav Links */}
             <div className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.href}
-                  type="button"
-                  onClick={() => navigateToSection(item.href)}
-                  className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                    activeSection === item.href
-                      ? 'text-primary'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {item.label}
-                  {activeSection === item.href && (
-                    <motion.div
-                      layoutId="nav-active"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href
+                return (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={() => navigateToSection(item.href)}
+                    className={`relative px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap min-h-[40px] ${
+                      isActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 left-3 right-3 h-[1.5px] bg-primary"
+                      />
+                    )}
+                  </button>
+                )
+              })}
             </div>
 
             {/* Desktop Controls */}
             <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-              {/* Language Toggle */}
-              <div className="relative flex items-center bg-muted border border-border p-1 rounded-full text-[11px] font-semibold select-none h-8 shrink-0">
+              {/* Language Segmented Control */}
+              <div
+                role="group"
+                aria-label="Language"
+                className="flex items-center border border-border bg-secondary/70 p-0.5 rounded-md text-xs font-mono font-medium select-none"
+              >
                 <button
                   type="button"
                   onClick={() => setLanguage('id')}
-                  className={`relative w-8 h-6 flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  aria-pressed={language === 'id'}
+                  aria-label="Switch to Indonesian"
+                  className={`px-2.5 py-1 rounded-sm transition-colors ${
                     language === 'id'
-                      ? 'text-primary-foreground'
+                      ? 'bg-background text-foreground shadow-2xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
-                  aria-label="Switch to Indonesian"
                 >
-                  {language === 'id' && (
-                    <motion.div
-                      layoutId="active-language"
-                      className="absolute inset-0 bg-primary rounded-full shadow-xs"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">ID</span>
+                  ID
                 </button>
                 <button
                   type="button"
                   onClick={() => setLanguage('en')}
-                  className={`relative w-8 h-6 flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  aria-pressed={language === 'en'}
+                  aria-label="Switch to English"
+                  className={`px-2.5 py-1 rounded-sm transition-colors ${
                     language === 'en'
-                      ? 'text-primary-foreground'
+                      ? 'bg-background text-foreground shadow-2xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
-                  aria-label="Switch to English"
                 >
-                  {language === 'en' && (
-                    <motion.div
-                      layoutId="active-language"
-                      className="absolute inset-0 bg-primary rounded-full shadow-xs"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">EN</span>
+                  EN
                 </button>
               </div>
 
@@ -198,36 +187,44 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-muted border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer shrink-0"
-                aria-label="Toggle theme"
+                className="w-9 h-9 flex items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors shrink-0"
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               >
-                {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-4 h-4" aria-hidden="true" />
+                )}
               </button>
 
-              {/* Download CV */}
+              {/* CV Link */}
               <Link
                 href="/cv"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity text-xs lg:text-sm shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary text-primary-foreground font-medium rounded-md hover:opacity-90 transition-opacity text-xs sm:text-sm shrink-0"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.nav.cv}</span>
               </Link>
             </div>
 
-            {/* Mobile & Tablet Controls */}
-            <div className="lg:hidden flex items-center gap-2">
+            {/* Mobile & Tablet Controls (44x44px minimum tap targets) */}
+            <div className="lg:hidden flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-muted border border-border text-muted-foreground cursor-pointer"
-                aria-label="Toggle theme"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md border border-border bg-card text-foreground"
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-4 h-4" aria-hidden="true" />
+                )}
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage(language === 'en' ? 'id' : 'en')}
-                className="h-8 px-2.5 flex items-center justify-center rounded-full bg-muted border border-border text-[11px] font-semibold text-foreground cursor-pointer"
+                className="min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center rounded-md border border-border bg-card text-xs font-mono font-semibold text-foreground"
                 aria-label="Toggle language"
               >
                 {language === 'en' ? 'EN' : 'ID'}
@@ -235,11 +232,16 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-foreground p-1 cursor-pointer"
+                className="min-h-[44px] px-3 flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground text-xs font-medium"
                 aria-label="Toggle menu"
                 aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? (
+                  <X className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Menu className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span>Menu</span>
               </button>
             </div>
           </div>
@@ -252,8 +254,8 @@ export function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="lg:hidden border-t border-border bg-background/95 backdrop-blur-xl overflow-hidden"
+              transition={{ duration: 0.18 }}
+              className="lg:hidden border-t border-border bg-background overflow-hidden"
             >
               <div className="px-4 py-4 flex flex-col gap-1">
                 {navItems.map((item) => (
@@ -261,10 +263,10 @@ export function Navbar() {
                     key={item.href}
                     type="button"
                     onClick={() => navigateToSection(item.href)}
-                    className={`text-left px-4 py-3 rounded-xl font-medium transition-colors cursor-pointer ${
+                    className={`text-left px-3 min-h-[44px] rounded-md font-medium text-sm transition-colors ${
                       activeSection === item.href
-                        ? 'text-primary bg-primary/10'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                        ? 'text-primary bg-secondary font-semibold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60'
                     }`}
                   >
                     {item.label}
@@ -273,9 +275,9 @@ export function Navbar() {
                 <Link
                   href="/cv"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="mt-3 w-full py-3 bg-primary text-primary-foreground font-semibold rounded-xl text-center inline-flex items-center justify-center gap-2"
+                  className="mt-2 w-full min-h-[44px] bg-primary text-primary-foreground font-medium rounded-md text-sm inline-flex items-center justify-center gap-2"
                 >
-                  <Download className="w-4 h-4" />
+                  <Download className="w-4 h-4" aria-hidden="true" />
                   <span>{t.nav.cv}</span>
                 </Link>
               </div>
@@ -283,12 +285,12 @@ export function Navbar() {
           )}
         </AnimatePresence>
 
-        {/* Scroll Progress Bar */}
+        {/* Scroll Progress Hairline */}
         <motion.div
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary origin-left"
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-primary origin-left"
           style={{ scaleX }}
         />
-      </motion.nav>
+      </nav>
     </header>
   )
 }

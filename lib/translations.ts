@@ -35,7 +35,7 @@ export const translations = {
       titleAccent: 'Background',
       paragraphs: [
         "I'm an Informatics Engineering student at Politeknik Negeri Malang with a strong interest in software engineering and application development. I enjoy building functional digital solutions, exploring modern technologies, solving technical problems, and developing reliable software systems.",
-        'Across academic and collaborative engineering projects, I have worked across the full software development lifecycle—building responsive web and mobile interfaces, developing backend services and REST APIs, designing relational databases, implementing machine learning pipelines, and performing structured automated and manual software testing.',
+        'Across academic and collaborative engineering projects, I have worked across the full software development lifecycle: building responsive web and mobile interfaces, developing backend services and REST APIs, designing relational databases, implementing machine learning pipelines, and performing structured automated and manual software testing.',
         'I value clean architecture, maintainable code, collaborative teamwork using Git and GitHub, and continuous learning to deliver dependable software.',
       ],
       pillars: [
@@ -162,7 +162,7 @@ export const translations = {
           id: 1,
           category: 'dev',
           title: 'Full-Stack & ML Integration Contributor (Capstone / PBL)',
-          organization: 'Politeknik Negeri Malang — AgeLens',
+          organization: 'Politeknik Negeri Malang, AgeLens',
           period: '2026',
           description:
             'Collaborated on a multi-service web application integrating Next.js, Laravel 13 REST API, and a Python FastAPI machine learning service.',
@@ -188,7 +188,7 @@ export const translations = {
           id: 3,
           category: 'dev',
           title: 'Project Manager & Full-Stack Contributor (Lokachara)',
-          organization: 'Politeknik Negeri Malang — Semester 4 PBL',
+          organization: 'Politeknik Negeri Malang, Semester 4 PBL',
           period: '2025 – 2026',
           description:
             'Coordinated development and contributed to a Laravel 12, PHP, Filament, and MySQL tourism booking platform.',
@@ -201,7 +201,7 @@ export const translations = {
           id: 4,
           category: 'dev',
           title: 'Project Manager & Full-Stack Contributor (InLET)',
-          organization: 'Politeknik Negeri Malang — Semester 3 PBL',
+          organization: 'Politeknik Negeri Malang, Semester 3 PBL',
           period: '2025',
           description:
             'Led sprint coordination and contributed to a PHP, PostgreSQL, and Tailwind CSS laboratory information management system.',
@@ -214,7 +214,7 @@ export const translations = {
           id: 5,
           category: 'qa',
           title: 'QA Automation Student Researcher (SIAKAD Automated Testing)',
-          organization: 'Politeknik Negeri Malang — Software Quality Assurance',
+          organization: 'Politeknik Negeri Malang, Software Quality Assurance',
           period: '2026',
           description:
             'Developed cross-browser automated end-to-end tests for SIAKAD POLINEMA using Playwright and TypeScript.',
@@ -329,7 +329,7 @@ export const translations = {
       titleAccent: 'Rekayasa',
       paragraphs: [
         'Saya mahasiswa D-IV Teknik Informatika di Politeknik Negeri Malang dengan minat kuat pada rekayasa perangkat lunak dan pengembangan aplikasi. Saya senang membangun solusi digital yang fungsional, mengeksplorasi teknologi modern, dan mengembangkan sistem yang andal.',
-        'Dalam berbagai proyek akademik dan kolaboratif, saya terlibat di seluruh siklus pengembangan perangkat lunak—membangun antarmuka web dan mobile yang responsif, mengembangkan layanan backend dan REST API, merancang basis data relasional, mengimplementasikan pipeline machine learning, serta melakukan pengujian perangkat lunak otomatis maupun manual.',
+        'Dalam berbagai proyek akademik dan kolaboratif, saya terlibat di seluruh siklus pengembangan perangkat lunak: membangun antarmuka web dan mobile yang responsif, mengembangkan layanan backend dan REST API, merancang basis data relasional, mengimplementasikan pipeline machine learning, serta melakukan pengujian perangkat lunak otomatis maupun manual.',
         'Saya mengutamakan arsitektur yang bersih, kode yang mudah dipelihara, kolaborasi tim menggunakan Git dan GitHub, serta pembelajaran berkelanjutan.',
       ],
       pillars: [
@@ -456,7 +456,7 @@ export const translations = {
           id: 1,
           category: 'dev',
           title: 'Kontributor Full-Stack & Integrasi ML (Capstone / PBL)',
-          organization: 'Politeknik Negeri Malang — AgeLens',
+          organization: 'Politeknik Negeri Malang, AgeLens',
           period: '2026',
           description:
             'Berkolaborasi membangun aplikasi web multi-layanan yang mengintegrasikan Next.js, REST API Laravel 13, dan layanan machine learning Python FastAPI.',
@@ -482,7 +482,7 @@ export const translations = {
           id: 3,
           category: 'dev',
           title: 'Project Manager & Kontributor Full-Stack (Lokachara)',
-          organization: 'Politeknik Negeri Malang — PBL Semester 4',
+          organization: 'Politeknik Negeri Malang, PBL Semester 4',
           period: '2025 – 2026',
           description:
             'Mengoordinasikan pengembangan serta berkontribusi pada platform pemesanan wisata berbasis Laravel 12, PHP, Filament, dan MySQL.',
@@ -495,7 +495,7 @@ export const translations = {
           id: 4,
           category: 'dev',
           title: 'Project Manager & Kontributor Full-Stack (InLET)',
-          organization: 'Politeknik Negeri Malang — PBL Semester 3',
+          organization: 'Politeknik Negeri Malang, PBL Semester 3',
           period: '2025',
           description:
             'Memimpin koordinasi sprint dan berkontribusi pada sistem informasi manajemen laboratorium berbasis PHP, PostgreSQL, dan Tailwind CSS.',
@@ -508,7 +508,7 @@ export const translations = {
           id: 5,
           category: 'qa',
           title: 'Peneliti Mahasiswa QA Automation (SIAKAD Automated Testing)',
-          organization: 'Politeknik Negeri Malang — Penjaminan Mutu Perangkat Lunak',
+          organization: 'Politeknik Negeri Malang, Penjaminan Mutu Perangkat Lunak',
           period: '2026',
           description:
             'Mengembangkan pengujian end-to-end otomatis lintas browser untuk SIAKAD POLINEMA menggunakan Playwright dan TypeScript.',

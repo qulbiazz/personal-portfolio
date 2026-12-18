@@ -17,7 +17,7 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Qulbi Khutsi Azzumi — Software Engineer',
+  title: 'Qulbi Khutsi Azzumi | Software Engineer',
   description:
     'Software Engineer portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at Politeknik Negeri Malang building full-stack web & mobile applications, machine learning systems, and automated software testing.',
   generator: 'Next.js',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     apple: '/navbar-logo.png',
   },
   openGraph: {
-    title: 'Qulbi Khutsi Azzumi — Software Engineer',
+    title: 'Qulbi Khutsi Azzumi | Software Engineer',
     description:
       'Engineering Digital Solutions Through Code, Logic, and Innovation. Full-Stack Development, Machine Learning, and Software Quality Assurance.',
     type: 'website',
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0D12' },
+    { media: '(prefers-color-scheme: light)', color: '#FAF8F5' },
+    { media: '(prefers-color-scheme: dark)', color: '#121211' },
   ],
 }
 
@@ -48,10 +48,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
         <PortfolioProvider>{children}</PortfolioProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -2,21 +2,10 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { getSoftwareProjects } from '@/lib/projects-data'
 import { getQAProjects } from '@/lib/qa-data'
-import {
-  ArrowRight,
-  ChevronDown,
-  Cpu,
-  ExternalLink,
-  FolderGit2,
-  Globe,
-  Layers,
-  ShieldCheck,
-} from 'lucide-react'
+import { ChevronDown, ExternalLink, FolderGit2, Globe } from 'lucide-react'
 
 type FilterCategory = 'all' | 'ml' | 'fullstack' | 'qa'
 
@@ -40,7 +29,6 @@ interface ProjectCardItem {
 }
 
 export function FeaturedProjects() {
-  const { ref, isVisible } = useScrollAnimation()
   const { t, language } = usePortfolioContext()
   const [filter, setFilter] = useState<FilterCategory>('all')
   const [expandedSlug, setExpandedSlug] = useState<string | null>('agelens')
@@ -64,7 +52,6 @@ export function FeaturedProjects() {
     liveDemoNote: p.liveDemoNote,
   }))
 
-  // Include SIAKAD Automated Testing as #5 prioritized project
   const siakadQa = getQAProjects(language).find((p) => p.slug === 'siakad-automated-testing')
   const qaItems: ProjectCardItem[] = siakadQa
     ? [
@@ -72,8 +59,7 @@ export function FeaturedProjects() {
           slug: siakadQa.slug,
           group: 'qa',
           order: 'PROJECT 05',
-          categoryLabel:
-            language === 'id' ? 'Software Quality Assurance' : 'Software Quality Assurance',
+          categoryLabel: 'Software Quality Assurance',
           title: siakadQa.title,
           tagline:
             language === 'id'
@@ -91,7 +77,7 @@ export function FeaturedProjects() {
               ? 'Mengembangkan test suite Playwright & TypeScript (tests/siakad.spec.ts) yang dijalankan pada Chromium, Firefox, dan WebKit dengan pencatatan status HTTP, visibilitas body, serta deteksi tautan.'
               : 'Developed a Playwright & TypeScript test suite (tests/siakad.spec.ts) running across Chromium, Firefox, and WebKit to validate HTTP status, body visibility, and semantic link locators.',
           technologies: ['Playwright', 'TypeScript', 'Automated UI Testing', 'Chromium', 'Firefox', 'WebKit'],
-          features: siakadQa.testScenarios.map((s) => `${s.id}: ${s.title} — ${s.objective}`),
+          features: siakadQa.testScenarios.map((s) => `${s.id}: ${s.title} (${s.objective})`),
           repoUrl: siakadQa.repoUrl,
           liveDemoNote:
             language === 'id'
@@ -124,111 +110,98 @@ export function FeaturedProjects() {
     },
   ]
 
-  const getCategoryIcon = (group: ProjectCardItem['group']) => {
-    if (group === 'ml') return <Cpu className="w-3.5 h-3.5 text-primary shrink-0" />
-    if (group === 'qa') return <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
-    return <Layers className="w-3.5 h-3.5 text-primary shrink-0" />
-  }
-
   return (
     <section
       id="projects"
-      ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/40 border-t border-border scroll-mt-20"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border scroll-mt-20"
     >
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-          transition={{ duration: 0.45 }}
-          className="space-y-10"
-        >
-          {/* Heading */}
-          <div className="space-y-3">
-            <p className="text-xs text-primary font-mono font-semibold uppercase tracking-widest flex items-center gap-2">
-              <span className="inline-block w-5 h-[1.5px] bg-primary" />
-              {t.projectsSection.eyebrow}
+      <div className="max-w-5xl mx-auto space-y-10">
+        {/* Heading */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <div className="lg:col-span-7 space-y-2">
+            <p className="text-xs font-mono text-muted-foreground">
+              03 / {t.projectsSection.eyebrow}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight text-foreground">
               {t.projectsSection.title}{' '}
-              <span className="text-primary">{t.projectsSection.titleAccent}</span>
+              <span className="italic text-primary">{t.projectsSection.titleAccent}</span>
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
-              {t.projectsSection.subtitle}
-            </p>
           </div>
+          <p className="lg:col-span-5 text-sm text-muted-foreground leading-relaxed">
+            {t.projectsSection.subtitle}
+          </p>
+        </div>
 
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap gap-2">
-            {filterTabs.map((tab) => {
-              const active = filter === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
+        {/* Filter Tabs */}
+        <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+          {filterTabs.map((tab) => {
+            const active = filter === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                aria-pressed={active}
+                className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+                  active
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-card text-foreground border-border hover:border-foreground/40'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`font-mono text-xs ${
+                    active ? 'text-primary-foreground/85' : 'text-muted-foreground'
                   }`}
                 >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono ${
-                      active ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-muted text-muted-foreground'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+                  ({tab.count})
+                </span>
+              </button>
+            )
+          })}
+        </div>
 
-          {/* Structured Engineering Project Cards */}
-          <div className="space-y-6">
-            {visibleItems.map((project) => {
-              const isExpanded = expandedSlug === project.slug
-              return (
-                <article
-                  key={project.slug}
-                  className="rounded-2xl bg-card border border-border hover:border-primary/40 transition-colors overflow-hidden shadow-xs"
-                >
-                  <div className="p-6 sm:p-7 space-y-5">
-                    {/* Top Row */}
+        {/* Editorial Case-Study Index */}
+        <div className="divide-y divide-border border-y border-border">
+          {visibleItems.map((project, idx) => {
+            const isExpanded = expandedSlug === project.slug
+            const indexLabel = String(idx + 1).padStart(2, '0')
+            return (
+              <article key={project.slug} className="py-8 sm:py-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                  {/* Left Metadata Column */}
+                  <div className="lg:col-span-3 space-y-1.5">
+                    <p className="font-mono text-xs text-primary font-medium">
+                      {indexLabel} · {project.order}
+                    </p>
+                    <p className="text-xs font-mono text-muted-foreground">
+                      {project.categoryLabel}
+                    </p>
+                  </div>
+
+                  {/* Right Content Column */}
+                  <div className="lg:col-span-9 space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="space-y-2">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="text-[11px] font-mono font-semibold text-primary">
-                            {project.order}
-                          </span>
-                          <span className="text-border">•</span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground">
-                            {getCategoryIcon(project.group)}
-                            <span>{project.categoryLabel}</span>
-                          </span>
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                        <h3 className="font-heading text-2xl sm:text-3xl text-foreground tracking-tight">
                           {project.title}
                         </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+                        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
                           {project.tagline}
                         </p>
                       </div>
 
-                      {/* Action Links */}
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         {project.repoUrl && (
                           <a
                             href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-semibold hover:border-primary/50 hover:text-primary transition-colors"
+                            className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md border border-border bg-card text-foreground text-xs font-medium hover:border-foreground/40 transition-colors"
                           >
-                            <FolderGit2 className="w-3.5 h-3.5" />
+                            <FolderGit2 className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>{t.projectsSection.viewRepo}</span>
-                            <ExternalLink className="w-3 h-3 opacity-60" />
+                            <ExternalLink className="w-3 h-3 text-muted-foreground" aria-hidden="true" />
                           </a>
                         )}
                         {project.liveDemoUrl && (
@@ -236,41 +209,40 @@ export function FeaturedProjects() {
                             href={project.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-semibold hover:border-primary/50 hover:text-primary transition-colors"
+                            className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md border border-border bg-card text-foreground text-xs font-medium hover:border-foreground/40 transition-colors"
                           >
-                            <Globe className="w-3.5 h-3.5" />
+                            <Globe className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>{t.projectsSection.liveDemo}</span>
                           </a>
                         )}
                         <Link
                           href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
+                          className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity"
                         >
-                          <span>{t.projectsSection.viewDetails}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          {t.projectsSection.viewDetails}
                         </Link>
                       </div>
                     </div>
 
-                    {/* Technologies Used */}
+                    {/* Stack */}
                     <div className="flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border"
+                          className="text-xs font-mono px-2.5 py-1 rounded-sm bg-secondary text-foreground border border-border"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    {/* Toggle Technical Breakdown */}
-                    <div className="pt-2 border-t border-border/70">
+                    {/* Expandable Technical Breakdown */}
+                    <div>
                       <button
                         type="button"
                         onClick={() => setExpandedSlug(isExpanded ? null : project.slug)}
                         aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono font-medium text-primary hover:underline underline-offset-4"
                       >
                         <span>
                           {isExpanded
@@ -282,17 +254,18 @@ export function FeaturedProjects() {
                             : 'Show Architecture & Technical Details'}
                         </span>
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform ${
+                          aria-hidden="true"
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
                             isExpanded ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
 
                       {isExpanded && (
-                        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div className="mt-4 pt-5 border-t border-border/70 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
                           <div className="space-y-4">
                             <div>
-                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                              <h4 className="font-mono text-xs font-semibold text-foreground mb-1">
                                 {t.projectsSection.overviewLabel}
                               </h4>
                               <p className="text-muted-foreground leading-relaxed">
@@ -300,7 +273,7 @@ export function FeaturedProjects() {
                               </p>
                             </div>
                             <div>
-                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                              <h4 className="font-mono text-xs font-semibold text-foreground mb-1">
                                 {t.projectsSection.problemLabel}
                               </h4>
                               <p className="text-muted-foreground leading-relaxed">
@@ -308,7 +281,7 @@ export function FeaturedProjects() {
                               </p>
                             </div>
                             <div>
-                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                              <h4 className="font-mono text-xs font-semibold text-foreground mb-1">
                                 {t.projectsSection.implementationLabel}
                               </h4>
                               <p className="text-muted-foreground leading-relaxed">
@@ -319,33 +292,33 @@ export function FeaturedProjects() {
 
                           <div className="space-y-4">
                             <div>
-                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                              <h4 className="font-mono text-xs font-semibold text-foreground mb-1">
                                 {t.projectsSection.objectivesLabel}
                               </h4>
                               <ul className="space-y-1.5 text-muted-foreground">
-                                {project.objectives.map((obj, idx) => (
-                                  <li key={idx} className="flex items-start gap-2">
-                                    <span className="text-primary font-bold mt-0.5">▹</span>
+                                {project.objectives.map((obj, oIdx) => (
+                                  <li key={oIdx} className="flex items-start gap-2">
+                                    <span className="text-primary font-mono text-xs mt-0.5">-</span>
                                     <span>{obj}</span>
                                   </li>
                                 ))}
                               </ul>
                             </div>
                             <div>
-                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                              <h4 className="font-mono text-xs font-semibold text-foreground mb-1">
                                 {t.projectsSection.featuresLabel}
                               </h4>
                               <ul className="space-y-1.5 text-muted-foreground">
-                                {project.features.map((feat, idx) => (
-                                  <li key={idx} className="flex items-start gap-2">
-                                    <span className="text-primary font-bold mt-0.5">•</span>
+                                {project.features.map((feat, fIdx) => (
+                                  <li key={fIdx} className="flex items-start gap-2">
+                                    <span className="text-primary font-mono text-xs mt-0.5">-</span>
                                     <span>{feat}</span>
                                   </li>
                                 ))}
                               </ul>
                             </div>
                             {project.liveDemoNote && (
-                              <p className="text-xs font-mono text-muted-foreground/80 bg-secondary/80 border border-border rounded-lg px-3 py-2">
+                              <p className="text-xs font-mono text-muted-foreground bg-secondary/70 border border-border rounded-md px-3 py-2">
                                 {project.liveDemoNote}
                               </p>
                             )}
@@ -354,11 +327,11 @@ export function FeaturedProjects() {
                       )}
                     </div>
                   </div>
-                </article>
-              )
-            })}
-          </div>
-        </motion.div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

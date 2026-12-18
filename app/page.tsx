@@ -9,7 +9,7 @@ import { Footer } from '@/components/sections/footer'
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-background text-foreground relative">
+    <main id="main-content" className="min-h-screen bg-background text-foreground relative">
       <Navbar />
       <Hero />
       <About />

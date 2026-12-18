@@ -2,20 +2,12 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
-import { Calendar, GraduationCap, Code2, Database, Cpu, ChevronDown } from 'lucide-react'
-import { useScrollAnimation } from '@/hooks/useScrollAnimation'
+import { ChevronDown } from 'lucide-react'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
 
 export function About() {
-  const { ref, isVisible } = useScrollAnimation()
   const [expandedCard, setExpandedCard] = useState<number | null>(1)
   const { t } = usePortfolioContext()
-
-  const pillarIcons = [
-    <Code2 key="fullstack" className="w-5 h-5 text-primary" />,
-    <Database key="backend" className="w-5 h-5 text-primary" />,
-    <Cpu key="mlqa" className="w-5 h-5 text-primary" />,
-  ]
 
   const educationDetails = [
     {
@@ -39,97 +31,84 @@ export function About() {
   return (
     <section
       id="about"
-      ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/40 border-t border-border"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border"
     >
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-          transition={{ duration: 0.45 }}
-          className="space-y-12"
-        >
-          {/* Section heading */}
-          <div>
-            <p className="text-xs text-primary font-mono font-semibold uppercase tracking-widest mb-3 flex items-center gap-2">
-              <span className="inline-block w-5 h-[1.5px] bg-primary" />
-              {t.about.eyebrow}
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              {t.about.title}{' '}
-              <span className="text-primary">{t.about.titleAccent}</span>
-            </h2>
-          </div>
+      <div className="max-w-5xl mx-auto space-y-12">
+        {/* Section Heading */}
+        <div className="space-y-2">
+          <p className="text-xs font-mono text-muted-foreground">
+            01 / {t.about.eyebrow}
+          </p>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight text-foreground">
+            {t.about.title}{' '}
+            <span className="italic text-primary">{t.about.titleAccent}</span>
+          </h2>
+        </div>
 
-          {/* About narrative */}
-          <div className="space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed max-w-4xl">
-            {t.about.paragraphs.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
+        {/* 2-Column Editorial Layout: Narrative + Focus List | Education */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left: Narrative & Engineering Focus */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
+              {t.about.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
 
-          {/* 3 Engineering Focus Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {t.about.pillars.map((pillar, idx) => (
-              <div
-                key={pillar.title}
-                className="p-5 rounded-2xl bg-card border border-border hover:border-primary/40 transition-colors space-y-2.5"
-              >
-                <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center">
-                  {pillarIcons[idx]}
+            <div className="border-t border-border divide-y divide-border">
+              {t.about.pillars.map((pillar, idx) => (
+                <div key={pillar.title} className="py-4 grid grid-cols-12 gap-3 items-baseline">
+                  <span className="col-span-2 sm:col-span-1 font-mono text-xs text-primary font-medium">
+                    0{idx + 1}
+                  </span>
+                  <div className="col-span-10 sm:col-span-11 space-y-1">
+                    <h3 className="text-sm sm:text-base font-semibold text-foreground">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {pillar.desc}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-sm font-bold text-foreground">{pillar.title}</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {pillar.desc}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
-          {/* Education */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-foreground">{t.about.educationTitle}</h3>
+          {/* Right: Education */}
+          <div className="lg:col-span-5 space-y-4">
+            <h3 className="font-mono text-xs font-semibold text-muted-foreground border-b border-border pb-2">
+              {t.about.educationTitle}
+            </h3>
 
-            <div className="space-y-3">
+            <div className="divide-y divide-border border-b border-border">
               {educationDetails.map((edu) => {
                 const isExpanded = expandedCard === edu.id
                 return (
-                  <div
-                    key={edu.id}
-                    className={`relative p-5 bg-card border rounded-2xl transition-colors ${
-                      isExpanded ? 'border-primary/45' : 'border-border hover:border-primary/30'
-                    }`}
-                  >
+                  <div key={edu.id} className="py-4">
                     <button
                       type="button"
                       onClick={() => setExpandedCard(isExpanded ? null : edu.id)}
                       aria-expanded={isExpanded}
-                      className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
+                      className="w-full text-left flex items-start justify-between gap-3 min-h-[44px]"
                     >
                       <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-primary font-mono font-medium text-xs">
-                          <GraduationCap className="w-4 h-4 shrink-0" />
-                          <span>{edu.school}</span>
-                        </div>
-                        <h4 className="text-base sm:text-lg font-bold text-foreground">
+                        <p className="text-xs font-mono text-primary font-medium">
+                          {edu.period} · {edu.school}
+                        </p>
+                        <h4 className="text-base font-semibold text-foreground leading-snug">
                           {edu.degree}
                         </h4>
-                        <p className="text-xs sm:text-sm text-muted-foreground">{edu.summary}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground">
+                          {edu.summary}
+                        </p>
                       </div>
 
-                      <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-                          <Calendar className="w-3.5 h-3.5 text-primary" />
-                          {edu.period}
-                        </span>
-                        <motion.span
-                          animate={{ rotate: isExpanded ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="text-muted-foreground"
-                        >
-                          <ChevronDown className="w-4 h-4" />
-                        </motion.span>
-                      </div>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`w-4 h-4 text-muted-foreground shrink-0 mt-1 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
                     </button>
 
                     <AnimatePresence>
@@ -138,16 +117,16 @@ export function About() {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.2 }}
+                          transition={{ duration: 0.18 }}
                           className="overflow-hidden"
                         >
-                          <ul className="mt-4 pt-4 border-t border-border space-y-2">
+                          <ul className="mt-3 pt-3 border-t border-border/70 space-y-2">
                             {edu.details.map((detail, dIdx) => (
                               <li
                                 key={dIdx}
                                 className="flex items-start gap-2.5 text-xs sm:text-sm text-muted-foreground leading-relaxed"
                               >
-                                <span className="text-primary font-bold mt-0.5">▹</span>
+                                <span className="text-primary font-mono text-xs mt-0.5">-</span>
                                 <span>{detail}</span>
                               </li>
                             ))}
@@ -160,7 +139,7 @@ export function About() {
               })}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

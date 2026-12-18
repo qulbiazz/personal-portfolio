@@ -20,7 +20,7 @@ const PortfolioContext = createContext<PortfolioContextType | undefined>(undefin
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   // Always use the same initial values on both server and client to prevent hydration mismatch
   const [language, setLanguageState] = useState<Language>('en')
-  const [theme, setThemeState] = useState<Theme>('dark')
+  const [theme, setThemeState] = useState<Theme>('light')
   const [mounted, setMounted] = useState(false)
 
   // Only read localStorage AFTER component has mounted on the client
@@ -39,16 +39,17 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     if (savedTheme === 'dark' || savedTheme === 'light') {
       setThemeState(savedTheme)
     } else {
-      setThemeState('dark')
+      setThemeState('light')
     }
 
     setMounted(true)
   }, [])
 
-  // Sync theme to <html> class — only runs on client after mount
+  // Sync theme to <html> class and lang attribute on client after mount
   useEffect(() => {
     if (!mounted) return
     const root = document.documentElement
+    root.lang = language
     if (theme === 'dark') {
       root.classList.add('dark')
       root.style.colorScheme = 'dark'
@@ -56,7 +57,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove('dark')
       root.style.colorScheme = 'light'
     }
-  }, [theme, mounted])
+  }, [theme, language, mounted])
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang)
