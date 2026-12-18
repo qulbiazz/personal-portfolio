@@ -75,14 +75,14 @@ export function FeaturedProjects() {
               key={project.slug}
               className="flex flex-col rounded-lg border border-border bg-card overflow-hidden"
             >
-              {/* Consistent 16:10 Project Screenshot */}
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary">
+              {/* Consistent 16:10 Project Screenshot (uncropped) */}
+              <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-secondary/40">
                 <img
                   src={project.image}
                   alt={project.imageAlt}
                   width={800}
                   height={500}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-contain"
                 />
               </div>
 
