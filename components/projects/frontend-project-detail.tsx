@@ -60,7 +60,7 @@ export function FrontendProjectDetail({
           s9: 'Live Demo',
           repoLabel: 'GitHub Repository',
           demoLabel: 'Status Live Demo',
-          otherProjects: 'Proyek Frontend Lainnya',
+          otherProjects: 'Proyek Software Engineering Lainnya',
         }
       : {
           back: 'Back to Featured Projects',
@@ -77,7 +77,7 @@ export function FrontendProjectDetail({
           s9: 'Live Demo',
           repoLabel: 'GitHub Repository',
           demoLabel: 'Live Demo',
-          otherProjects: 'Other Frontend Projects',
+          otherProjects: 'Other Software Engineering Projects',
         }
 
   return (
@@ -129,16 +129,18 @@ export function FrontendProjectDetail({
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-foreground text-background text-xs sm:text-sm font-semibold hover:opacity-85 transition-opacity"
-              >
-                <FolderGit2 className="w-4 h-4" />
-                <span>{labels.repo}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-foreground text-background text-xs sm:text-sm font-semibold hover:opacity-85 transition-opacity"
+                >
+                  <FolderGit2 className="w-4 h-4" />
+                  <span>{labels.repo}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
 
               {project.liveDemoUrl && (
                 <a
@@ -222,6 +224,7 @@ export function FrontendProjectDetail({
       </section>
 
       {/* 06. UI Screenshots */}
+      {project.uiScreenshots.length > 0 && (
       <section>
         <SectionHeading number="06" title={labels.s6} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -248,6 +251,7 @@ export function FrontendProjectDetail({
           ))}
         </div>
       </section>
+      )}
 
       {/* 07. Personal Contribution */}
       <section>
@@ -266,6 +270,7 @@ export function FrontendProjectDetail({
 
       {/* 08. GitHub Repository & 09. Live Demo */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {project.repoUrl && (
         <section>
           <SectionHeading number="08" title={labels.s8} />
           <a
@@ -290,6 +295,7 @@ export function FrontendProjectDetail({
             <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
           </a>
         </section>
+        )}
 
         <section>
           <SectionHeading number="09" title={labels.s9} />

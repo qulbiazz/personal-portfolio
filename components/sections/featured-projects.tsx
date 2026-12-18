@@ -5,97 +5,136 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { getFrontendProjects, getUIUXProjects } from '@/lib/projects-data'
+import { getSoftwareProjects } from '@/lib/projects-data'
 import { getQAProjects } from '@/lib/qa-data'
 import {
   ArrowRight,
-  Clock,
-  Code2,
+  ChevronDown,
+  Cpu,
   ExternalLink,
   FolderGit2,
   Globe,
-  Palette,
+  Layers,
   ShieldCheck,
 } from 'lucide-react'
 
-type FilterCategory = 'all' | 'frontend' | 'qa' | 'uiux'
+type FilterCategory = 'all' | 'ml' | 'fullstack' | 'qa'
 
-interface CardItem {
+interface ProjectCardItem {
   slug: string
-  group: 'frontend' | 'qa' | 'uiux'
+  group: 'ml' | 'fullstack' | 'qa'
   order: string
   categoryLabel: string
   title: string
-  description: string
-  thumbnail: string
-  tags: string[]
+  tagline: string
+  thumbnail?: string
+  overview: string
+  problemStatement: string
+  objectives: string[]
+  implementation: string
+  technologies: string[]
+  features: string[]
   repoUrl?: string
   liveDemoUrl?: string
-  isPlaceholder?: boolean
-  statusBadge?: string
+  liveDemoNote?: string
 }
 
 export function FeaturedProjects() {
   const { ref, isVisible } = useScrollAnimation()
   const { t, language } = usePortfolioContext()
   const [filter, setFilter] = useState<FilterCategory>('all')
+  const [expandedSlug, setExpandedSlug] = useState<string | null>('agelens')
 
-  const frontendItems: CardItem[] = getFrontendProjects(language).map((p) => ({
+  const softwareItems: ProjectCardItem[] = getSoftwareProjects(language).map((p) => ({
     slug: p.slug,
-    group: 'frontend',
+    group: p.filterGroup,
     order: p.order,
-    categoryLabel: t.projectsSection.filters.frontend,
+    categoryLabel: p.category,
     title: p.title,
-    description: p.tagline,
+    tagline: p.tagline,
     thumbnail: p.thumbnail,
-    tags: p.technologyStack.slice(0, 4),
+    overview: p.overview,
+    problemStatement: p.problemStatement,
+    objectives: p.objectives,
+    implementation: p.solution,
+    technologies: p.technologyStack,
+    features: p.mainFeatures,
     repoUrl: p.repoUrl,
     liveDemoUrl: p.liveDemoUrl,
+    liveDemoNote: p.liveDemoNote,
   }))
 
-  const qaItems: CardItem[] = getQAProjects(language).map((p) => ({
-    slug: p.slug,
-    group: 'qa',
-    order: p.order,
-    categoryLabel: t.projectsSection.filters.qa,
-    title: p.title,
-    description: p.tagline,
-    thumbnail: p.thumbnail || '/qa-evidence/api-testing-concept.jpg',
-    tags: p.tools.slice(0, 4),
-    repoUrl: p.repoUrl,
-    isPlaceholder: p.isPlaceholder,
-    statusBadge: p.statusBadge,
-  }))
+  // Include SIAKAD Automated Testing as #5 prioritized project
+  const siakadQa = getQAProjects(language).find((p) => p.slug === 'siakad-automated-testing')
+  const qaItems: ProjectCardItem[] = siakadQa
+    ? [
+        {
+          slug: siakadQa.slug,
+          group: 'qa',
+          order: 'PROJECT 05',
+          categoryLabel:
+            language === 'id' ? 'Software Quality Assurance' : 'Software Quality Assurance',
+          title: siakadQa.title,
+          tagline:
+            language === 'id'
+              ? 'Implementasi pengujian otomatis lintas browser untuk sistem informasi akademik.'
+              : 'An automated testing implementation for an academic information system.',
+          thumbnail: siakadQa.thumbnail,
+          overview: siakadQa.overview,
+          problemStatement:
+            language === 'id'
+              ? 'Verifikasi manual berulang pada ketersediaan halaman portal akademik dan konsistensi tautan navigasi lintas mesin browser memakan waktu dan rentan terlewat.'
+              : 'Manual verification of portal availability, DOM rendering, and navigation links across multiple browser engines is repetitive and prone to cross-browser oversights.',
+          objectives: siakadQa.objectives,
+          implementation:
+            language === 'id'
+              ? 'Mengembangkan test suite Playwright & TypeScript (tests/siakad.spec.ts) yang dijalankan pada Chromium, Firefox, dan WebKit dengan pencatatan status HTTP, visibilitas body, serta deteksi tautan.'
+              : 'Developed a Playwright & TypeScript test suite (tests/siakad.spec.ts) running across Chromium, Firefox, and WebKit to validate HTTP status, body visibility, and semantic link locators.',
+          technologies: ['Playwright', 'TypeScript', 'Automated UI Testing', 'Chromium', 'Firefox', 'WebKit'],
+          features: siakadQa.testScenarios.map((s) => `${s.id}: ${s.title} — ${s.objective}`),
+          repoUrl: siakadQa.repoUrl,
+          liveDemoNote:
+            language === 'id'
+              ? 'Test suite dijalankan terhadap portal SIAKAD POLINEMA; laporan & bukti eksekusi tersedia di halaman studi kasus.'
+              : 'Test suite targets the SIAKAD POLINEMA portal; execution evidence & bug report are documented in the case study.',
+        },
+      ]
+    : []
 
-  const uiuxItems: CardItem[] = getUIUXProjects(language).map((p) => ({
-    slug: p.slug,
-    group: 'uiux',
-    order: p.order,
-    categoryLabel: t.projectsSection.filters.uiux,
-    title: p.title,
-    description: p.tagline,
-    thumbnail: p.thumbnail,
-    tags: p.tags.slice(0, 4),
-  }))
-
-  const allItems: CardItem[] = [...frontendItems, ...qaItems, ...uiuxItems]
+  const allItems: ProjectCardItem[] = [...softwareItems, ...qaItems]
   const visibleItems =
-    filter === 'all'
-      ? allItems
-      : allItems.filter((item) => item.group === filter)
+    filter === 'all' ? allItems : allItems.filter((item) => item.group === filter)
 
   const filterTabs: { id: FilterCategory; label: string; count: number }[] = [
     { id: 'all', label: t.projectsSection.filters.all, count: allItems.length },
-    { id: 'frontend', label: t.projectsSection.filters.frontend, count: frontendItems.length },
-    { id: 'qa', label: t.projectsSection.filters.qa, count: qaItems.length },
-    { id: 'uiux', label: t.projectsSection.filters.uiux, count: uiuxItems.length },
+    {
+      id: 'ml',
+      label: t.projectsSection.filters.ml,
+      count: allItems.filter((i) => i.group === 'ml').length,
+    },
+    {
+      id: 'fullstack',
+      label: t.projectsSection.filters.fullstack,
+      count: allItems.filter((i) => i.group === 'fullstack').length,
+    },
+    {
+      id: 'qa',
+      label: t.projectsSection.filters.qa,
+      count: allItems.filter((i) => i.group === 'qa').length,
+    },
   ]
+
+  const getCategoryIcon = (group: ProjectCardItem['group']) => {
+    if (group === 'ml') return <Cpu className="w-3.5 h-3.5 text-primary shrink-0" />
+    if (group === 'qa') return <ShieldCheck className="w-3.5 h-3.5 text-primary shrink-0" />
+    return <Layers className="w-3.5 h-3.5 text-primary shrink-0" />
+  }
 
   return (
     <section
       id="projects"
       ref={ref}
-      className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/30 border-t border-border scroll-mt-20"
+      className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/40 border-t border-border scroll-mt-20"
     >
       <div className="max-w-5xl mx-auto">
         <motion.div
@@ -110,49 +149,34 @@ export function FeaturedProjects() {
               <span className="inline-block w-5 h-[1.5px] bg-primary" />
               {t.projectsSection.eyebrow}
             </p>
-            <h2
-              className="text-foreground leading-tight"
-              style={{
-                fontFamily: 'var(--font-instrument-serif)',
-                fontSize: 'clamp(2.2rem, 5vw, 3.25rem)',
-                fontWeight: 400,
-              }}
-            >
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
               {t.projectsSection.title}{' '}
-              <span className="italic text-primary">{t.projectsSection.titleAccent}</span>
+              <span className="text-primary">{t.projectsSection.titleAccent}</span>
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
               {t.projectsSection.subtitle}
             </p>
           </div>
 
-          {/* Interactive Filter System */}
-          <div
-            role="tablist"
-            aria-label="Project categories"
-            className="flex flex-wrap gap-2.5"
-          >
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap gap-2">
             {filterTabs.map((tab) => {
-              const isSelected = filter === tab.id
+              const active = filter === tab.id
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
                   onClick={() => setFilter(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold !transition-none cursor-pointer border ${
-                    isSelected
-                      ? 'bg-foreground text-background border-foreground shadow-xs'
-                      : 'bg-card text-muted-foreground hover:text-foreground border-border hover:border-primary/40'
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
                   }`}
                 >
-                  <span className="!transition-none">{tab.label}</span>
+                  <span>{tab.label}</span>
                   <span
-                    className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full !transition-none ${
-                      isSelected
-                        ? 'bg-background/20 text-background'
-                        : 'bg-muted text-muted-foreground'
+                    className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono ${
+                      active ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-muted text-muted-foreground'
                     }`}
                   >
                     {tab.count}
@@ -162,129 +186,178 @@ export function FeaturedProjects() {
             })}
           </div>
 
-          {/* Consistent Card Grid */}
-          <motion.div
-            key={`${filter}-${language}`}
-            initial={{ opacity: 0.6, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-          >
-              {visibleItems.map((item) => (
+          {/* Structured Engineering Project Cards */}
+          <div className="space-y-6">
+            {visibleItems.map((project) => {
+              const isExpanded = expandedSlug === project.slug
+              return (
                 <article
-                  key={item.slug}
-                  className="group rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors flex flex-col h-full shadow-xs"
+                  key={project.slug}
+                  className="rounded-2xl bg-card border border-border hover:border-primary/40 transition-colors overflow-hidden shadow-xs"
                 >
-                  {/* Fixed aspect-video thumbnail for consistent card height */}
-                  <Link
-                    href={`/projects/${item.slug}`}
-                    className="block relative aspect-video w-full bg-muted overflow-hidden border-b border-border shrink-0"
-                  >
-                    <img
-                      src={item.thumbnail}
-                      alt={item.title}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                      <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full backdrop-blur-md border ${
-                          item.group === 'frontend'
-                            ? 'bg-background/90 text-foreground border-border'
-                            : item.group === 'qa'
-                            ? 'bg-primary/90 text-primary-foreground border-primary'
-                            : 'bg-card/90 text-primary border-primary/40'
-                        }`}
-                      >
-                        {item.group === 'frontend' ? (
-                          <Code2 className="w-3 h-3" />
-                        ) : item.group === 'qa' ? (
-                          <ShieldCheck className="w-3 h-3" />
-                        ) : (
-                          <Palette className="w-3 h-3" />
-                        )}
-                        <span>{item.categoryLabel}</span>
-                      </span>
-                    </div>
-                  </Link>
-
-                  {/* Card Body */}
-                  <div className="p-5 flex flex-col flex-grow justify-between gap-4">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold text-primary">
-                          {item.order}
-                        </span>
-                        {item.isPlaceholder && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25">
-                            <Clock className="w-3 h-3" />
-                            {t.projectsSection.todoBadge}
+                  <div className="p-6 sm:p-7 space-y-5">
+                    {/* Top Row */}
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="text-[11px] font-mono font-semibold text-primary">
+                            {project.order}
                           </span>
-                        )}
-                      </div>
-
-                      <Link href={`/projects/${item.slug}`} className="block">
-                        <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-                          {item.title}
+                          <span className="text-border">•</span>
+                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground">
+                            {getCategoryIcon(project.group)}
+                            <span>{project.categoryLabel}</span>
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                          {project.title}
                         </h3>
-                      </Link>
-
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 min-h-[3.75rem]">
-                        {item.description}
-                      </p>
-
-                      {/* Consistent tag chips */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-muted text-muted-foreground border border-border"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                        <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+                          {project.tagline}
+                        </p>
                       </div>
-                    </div>
 
-                    {/* Consistent Footer Actions */}
-                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/60 mt-auto">
-                      <Link
-                        href={`/projects/${item.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                      >
-                        <span>{t.projectsSection.viewDetails}</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-
-                      <div className="flex items-center gap-3">
-                        {item.liveDemoUrl && (
+                      {/* Action Links */}
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {project.repoUrl && (
                           <a
-                            href={item.liveDemoUrl}
+                            href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            <Globe className="w-3.5 h-3.5" />
-                            <span>{t.projectsSection.liveDemo}</span>
-                          </a>
-                        )}
-                        {item.repoUrl && (
-                          <a
-                            href={item.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-semibold hover:border-primary/50 hover:text-primary transition-colors"
                           >
                             <FolderGit2 className="w-3.5 h-3.5" />
                             <span>{t.projectsSection.viewRepo}</span>
                             <ExternalLink className="w-3 h-3 opacity-60" />
                           </a>
                         )}
+                        {project.liveDemoUrl && (
+                          <a
+                            href={project.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary text-foreground text-xs font-semibold hover:border-primary/50 hover:text-primary transition-colors"
+                          >
+                            <Globe className="w-3.5 h-3.5" />
+                            <span>{t.projectsSection.liveDemo}</span>
+                          </a>
+                        )}
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:opacity-90 transition-opacity"
+                        >
+                          <span>{t.projectsSection.viewDetails}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
+                    </div>
+
+                    {/* Technologies Used */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary text-foreground border border-border"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Toggle Technical Breakdown */}
+                    <div className="pt-2 border-t border-border/70">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedSlug(isExpanded ? null : project.slug)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary hover:underline cursor-pointer"
+                      >
+                        <span>
+                          {isExpanded
+                            ? language === 'id'
+                              ? 'Sembunyikan Detail Arsitektur & Fitur'
+                              : 'Hide Architecture & Technical Details'
+                            : language === 'id'
+                            ? 'Tampilkan Detail Arsitektur & Fitur'
+                            : 'Show Architecture & Technical Details'}
+                        </span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isExpanded && (
+                        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                          <div className="space-y-4">
+                            <div>
+                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                                {t.projectsSection.overviewLabel}
+                              </h4>
+                              <p className="text-muted-foreground leading-relaxed">
+                                {project.overview}
+                              </p>
+                            </div>
+                            <div>
+                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                                {t.projectsSection.problemLabel}
+                              </h4>
+                              <p className="text-muted-foreground leading-relaxed">
+                                {project.problemStatement}
+                              </p>
+                            </div>
+                            <div>
+                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                                {t.projectsSection.implementationLabel}
+                              </h4>
+                              <p className="text-muted-foreground leading-relaxed">
+                                {project.implementation}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="space-y-4">
+                            <div>
+                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                                {t.projectsSection.objectivesLabel}
+                              </h4>
+                              <ul className="space-y-1.5 text-muted-foreground">
+                                {project.objectives.map((obj, idx) => (
+                                  <li key={idx} className="flex items-start gap-2">
+                                    <span className="text-primary font-bold mt-0.5">▹</span>
+                                    <span>{obj}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div>
+                              <h4 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-1.5">
+                                {t.projectsSection.featuresLabel}
+                              </h4>
+                              <ul className="space-y-1.5 text-muted-foreground">
+                                {project.features.map((feat, idx) => (
+                                  <li key={idx} className="flex items-start gap-2">
+                                    <span className="text-primary font-bold mt-0.5">•</span>
+                                    <span>{feat}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            {project.liveDemoNote && (
+                              <p className="text-xs font-mono text-muted-foreground/80 bg-secondary/80 border border-border rounded-lg px-3 py-2">
+                                {project.liveDemoNote}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>
-              ))}
-          </motion.div>
+              )
+            })}
+          </div>
         </motion.div>
       </div>
     </section>

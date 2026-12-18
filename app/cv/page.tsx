@@ -3,9 +3,9 @@ import { Navbar } from '@/components/sections/navbar'
 import { CvPageClient } from '@/components/cv/cv-page-client'
 
 export const metadata: Metadata = {
-  title: 'CV / Resume (QA & Frontend) — Qulbi Khutsi Azzumi',
+  title: 'CV / Resume (Software Engineer) — Qulbi Khutsi Azzumi',
   description:
-    'Curriculum Vitae of Qulbi Khutsi Azzumi highlighting Software Quality Assurance (Manual Black Box Testing, Playwright E2E, API Testing), Frontend Web Development, and UI/UX Design.',
+    'Curriculum Vitae of Qulbi Khutsi Azzumi — Software Engineer specializing in Full-Stack Web & Mobile Development, Machine Learning, Database Management, and Software Quality Assurance.',
 }
 
 export default function CvPage() {

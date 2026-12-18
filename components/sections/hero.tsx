@@ -1,115 +1,96 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useState } from 'react'
-import Image from 'next/image'
+import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { ArrowDown, Check, Copy, Mail, Code2, ShieldCheck, ExternalLink } from 'lucide-react'
+import { ArrowRight, Download, ExternalLink, Terminal, Code2, Cpu, Database } from 'lucide-react'
 
 export function Hero() {
-  const { t, language } = usePortfolioContext()
-  const [copiedEmail, setCopiedEmail] = useState(false)
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(t.hero.email)
-    setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 2000)
-  }
+  const { t } = usePortfolioContext()
 
   return (
     <section
       id="hero"
-      className="min-h-screen relative flex flex-col justify-between pt-24 pb-10 px-4 sm:px-6 lg:px-8 bg-background overflow-hidden"
+      className="min-h-screen relative flex flex-col justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-background overflow-hidden"
     >
-      {/* Subtle engineering grid background */}
+      {/* Subtle developer grid background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
         <div
-          className="absolute inset-0 opacity-[0.45]"
+          className="absolute inset-0 opacity-[0.5]"
           style={{
             backgroundImage: 'radial-gradient(var(--grid-color) 1px, transparent 0)',
             backgroundSize: '28px 28px',
           }}
         />
+        <div className="absolute -top-40 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
       </div>
 
-      {/* Main Content */}
-      <div className="flex-grow flex items-center justify-center w-full max-w-5xl mx-auto relative z-10 py-6">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left — Text Content */}
+      <div className="w-full max-w-6xl mx-auto relative z-10 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left — Core Identity & Value Proposition */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="lg:col-span-7 flex flex-col text-left order-2 lg:order-1"
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-7 flex flex-col text-left"
           >
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="inline-block w-6 h-[2px] bg-primary rounded-full" />
-              <span className="text-[11px] sm:text-xs font-mono font-semibold text-primary uppercase tracking-widest">
-                {t.hero.eyebrow}
-              </span>
+            {/* Software Engineer Label */}
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-mono font-semibold uppercase tracking-wider mb-5">
+              <Terminal className="w-3.5 h-3.5" />
+              <span>{t.hero.eyebrow}</span>
             </div>
 
-            {/* Name */}
-            <h1
-              className="leading-[1.06] tracking-tight mb-3 text-foreground"
-              style={{
-                fontFamily: 'var(--font-instrument-serif)',
-                fontSize: 'clamp(2.5rem, 6.2vw, 4.5rem)',
-                fontWeight: 400,
-              }}
-            >
+            {/* Name & Tagline */}
+            <p className="text-base sm:text-lg font-semibold text-foreground mb-1">
               {t.hero.name}
-            </h1>
-
-            {/* Primary Dual-Role Title & Subtitle */}
-            <div className="space-y-1.5 mb-5">
-              <p className="text-lg sm:text-xl font-bold text-foreground flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-primary">
-                  <Code2 className="w-5 h-5 shrink-0" />
-                  <ShieldCheck className="w-5 h-5 shrink-0" />
-                </span>
-                <span>{t.hero.title}</span>
-              </p>
-              <p className="text-xs sm:text-sm font-mono text-muted-foreground">
-                {t.hero.subtitle}
-              </p>
-            </div>
-
-            {/* Professional Statement */}
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-8 max-w-xl border-l-2 border-primary/60 pl-4 italic">
-              &ldquo;{t.hero.statement}&rdquo;
+            </p>
+            <p className="text-xs sm:text-sm font-mono text-primary mb-4">
+              {t.hero.tagline}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Main Heading */}
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-foreground leading-[1.12] mb-5">
+              {t.hero.heading}
+            </h1>
+
+            {/* Supporting Description */}
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4 max-w-2xl">
+              {t.hero.description}
+            </p>
+
+            {/* Short Introduction */}
+            <p className="text-xs sm:text-sm text-muted-foreground/90 leading-relaxed mb-8 max-w-2xl border-l-2 border-primary/60 pl-4">
+              {t.hero.intro}
+            </p>
+
+            {/* CTAs */}
             <div className="flex flex-wrap gap-3 items-center mb-7">
               <button
                 type="button"
                 onClick={() => smoothScrollToId('projects')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-foreground text-background font-semibold rounded-xl hover:opacity-85 transition-opacity cursor-pointer text-sm shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:opacity-90 transition-opacity cursor-pointer text-sm shadow-xs"
               >
-                <span>{t.hero.exploreCta}</span>
-                <ArrowDown className="w-4 h-4" />
+                <span>{t.hero.viewProjectsCta}</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => smoothScrollToId('contact')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors cursor-pointer text-sm shadow-xs"
+              <Link
+                href={t.hero.cvLink}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border bg-card text-foreground font-semibold rounded-xl hover:border-primary/50 hover:text-primary transition-colors text-sm shadow-xs"
               >
-                <Mail className="w-4 h-4" />
-                <span>{t.nav.cta}</span>
-              </button>
+                <Download className="w-4 h-4" />
+                <span>{t.hero.downloadCvCta}</span>
+              </Link>
             </div>
 
-            {/* GitHub, LinkedIn, and Email Links */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-muted-foreground">
+            {/* GitHub & LinkedIn */}
+            <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-muted-foreground">
               <a
                 href={t.hero.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
+                className="inline-flex items-center gap-2 hover:text-primary transition-colors font-medium"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
@@ -126,7 +107,7 @@ export function Hero() {
                 href={t.hero.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
+                className="inline-flex items-center gap-2 hover:text-primary transition-colors font-medium"
               >
                 <svg
                   className="w-4 h-4"
@@ -145,76 +126,91 @@ export function Hero() {
                 <span>LinkedIn</span>
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </a>
-
-              <div className="inline-flex items-center gap-1.5">
-                <a
-                  href={`mailto:${t.hero.email}`}
-                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors font-medium"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>{t.hero.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label={language === 'en' ? 'Copy email address' : 'Salin alamat email'}
-                  title={copiedEmail ? 'Copied!' : 'Copy email'}
-                  className="p-1 rounded-md hover:bg-muted text-muted-foreground hover:text-primary transition-colors cursor-pointer"
-                >
-                  {copiedEmail ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </div>
             </div>
           </motion.div>
 
-          {/* Right — Portrait */}
+          {/* Right — Developer Terminal & Architecture Visual */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
-            className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
+            className="lg:col-span-5"
           >
-            <div className="relative">
-              <div className="absolute -inset-3 rounded-[2rem] border border-border/70 pointer-events-none" />
-              <div className="relative w-[250px] sm:w-[290px] md:w-[320px] h-[310px] sm:h-[360px] md:h-[400px] rounded-[1.5rem] overflow-hidden border border-border bg-muted shadow-lg">
-                <Image
-                  src="/profile.png"
-                  alt="Qulbi Khutsi Azzumi"
-                  fill
-                  className="object-cover object-top"
-                  priority
-                />
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-background/92 backdrop-blur-sm rounded-xl px-3.5 py-2.5 border border-border shadow-md">
-                  <p className="text-[10px] font-mono text-primary font-semibold uppercase tracking-wider">
-                    {t.hero.badgeLabel}
-                  </p>
-                  <p className="text-xs sm:text-sm font-bold text-foreground mt-0.5">
-                    {t.hero.badgeValue}
-                  </p>
+            <div className="rounded-2xl border border-border bg-card shadow-xl overflow-hidden">
+              {/* Terminal Top Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-secondary border-b border-border">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                  <span className="ml-2 text-xs font-mono text-muted-foreground">
+                    qulbi@polinema:~/architecture
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-primary">TS / PY / PHP</span>
+              </div>
+
+              {/* Code Snippet */}
+              <div className="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto bg-card">
+                <pre className="text-foreground">
+                  <code>
+                    <span className="text-muted-foreground">{'// Software Engineering Profile'}</span>
+                    {'\n'}
+                    <span className="text-primary">const</span> engineer = {'{'}
+                    {'\n'}
+                    {'  '}name:{' '}
+                    <span className="text-emerald-400">&quot;Qulbi Khutsi Azzumi&quot;</span>,
+                    {'\n'}
+                    {'  '}role:{' '}
+                    <span className="text-emerald-400">&quot;Software Engineer&quot;</span>,
+                    {'\n'}
+                    {'  '}focus: [
+                    {'\n'}
+                    {'    '}<span className="text-cyan-400">&quot;Full-Stack Web &amp; Mobile&quot;</span>,
+                    {'\n'}
+                    {'    '}<span className="text-cyan-400">&quot;Backend &amp; REST APIs&quot;</span>,
+                    {'\n'}
+                    {'    '}<span className="text-cyan-400">&quot;Machine Learning&quot;</span>,
+                    {'\n'}
+                    {'    '}<span className="text-cyan-400">&quot;Software Quality Assurance&quot;</span>,
+                    {'\n'}
+                    {'  '}],
+                    {'\n'}
+                    {'  '}databases: [<span className="text-amber-300">&quot;MySQL&quot;</span>,{' '}
+                    <span className="text-amber-300">&quot;PostgreSQL&quot;</span>],
+                    {'\n'}
+                    {'}'};
+                  </code>
+                </pre>
+              </div>
+
+              {/* Architecture Layer Strip */}
+              <div className="grid grid-cols-3 border-t border-border bg-secondary/70 divide-x divide-border">
+                <div className="p-3 flex items-center gap-2">
+                  <Code2 className="w-4 h-4 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-muted-foreground">Frontend</p>
+                    <p className="text-xs font-semibold text-foreground truncate">Next.js / Flutter</p>
+                  </div>
+                </div>
+                <div className="p-3 flex items-center gap-2">
+                  <Database className="w-4 h-4 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-muted-foreground">Backend</p>
+                    <p className="text-xs font-semibold text-foreground truncate">Laravel / FastAPI</p>
+                  </div>
+                </div>
+                <div className="p-3 flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-mono text-muted-foreground">ML &amp; QA</p>
+                    <p className="text-xs font-semibold text-foreground truncate">OpenCV / Playwright</p>
+                  </div>
                 </div>
               </div>
             </div>
           </motion.div>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="w-full flex justify-center pt-4 z-10">
-        <button
-          type="button"
-          onClick={() => smoothScrollToId('about')}
-          className="flex flex-col items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-        >
-          <span className="text-[11px] font-mono tracking-widest uppercase opacity-70">
-            {language === 'en' ? 'Scroll' : 'Gulir'}
-          </span>
-          <ArrowDown className="w-4 h-4" />
-        </button>
       </div>
     </section>
   )

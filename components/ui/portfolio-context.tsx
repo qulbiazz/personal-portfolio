@@ -20,7 +20,7 @@ const PortfolioContext = createContext<PortfolioContextType | undefined>(undefin
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   // Always use the same initial values on both server and client to prevent hydration mismatch
   const [language, setLanguageState] = useState<Language>('en')
-  const [theme, setThemeState] = useState<Theme>('light')
+  const [theme, setThemeState] = useState<Theme>('dark')
   const [mounted, setMounted] = useState(false)
 
   // Only read localStorage AFTER component has mounted on the client
@@ -39,9 +39,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     if (savedTheme === 'dark' || savedTheme === 'light') {
       setThemeState(savedTheme)
     } else {
-      // Check system preference, default to light
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      setThemeState(prefersDark ? 'dark' : 'light')
+      setThemeState('dark')
     }
 
     setMounted(true)

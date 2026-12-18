@@ -23,30 +23,23 @@ export function Footer() {
       ref={ref}
       className="py-24 px-4 sm:px-6 lg:px-8 bg-background border-t border-border"
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
           transition={{ duration: 0.45 }}
         >
           {/* Heading */}
-          <div className="mb-12">
-            <p className="text-xs text-muted-foreground font-mono font-medium uppercase tracking-widest mb-3 flex items-center gap-2">
+          <div className="mb-12 space-y-3">
+            <p className="text-xs text-primary font-mono font-semibold uppercase tracking-widest flex items-center gap-2">
               <span className="inline-block w-5 h-[1.5px] bg-primary" />
               {t.footer.eyebrow}
             </p>
-            <h2
-              className="text-foreground leading-tight mb-4"
-              style={{
-                fontFamily: 'var(--font-instrument-serif)',
-                fontSize: 'clamp(2.2rem, 5.5vw, 3.5rem)',
-                fontWeight: 400,
-              }}
-            >
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               {t.footer.title}{' '}
-              <span className="italic text-primary">{t.footer.titleAccent}</span>
+              <span className="text-primary">{t.footer.titleAccent}</span>
             </h2>
-            <p className="text-muted-foreground text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-muted-foreground text-sm sm:text-base max-w-2xl leading-relaxed">
               {t.footer.desc}
             </p>
           </div>
@@ -54,17 +47,17 @@ export function Footer() {
           {/* 3 Contact Action Cards: Email, GitHub, LinkedIn */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
             {/* Email Card */}
-            <div className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors">
+            <div className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/40 transition-colors">
               <a
                 href={`mailto:${t.hero.email}`}
-                className="flex items-center gap-4 min-w-0 flex-grow group"
+                className="flex items-center gap-3.5 min-w-0 flex-grow group"
               >
-                <div className="shrink-0 w-11 h-11 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center text-primary">
+                <div className="shrink-0 w-10 h-10 bg-primary/10 border border-primary/25 rounded-xl flex items-center justify-center text-primary">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-foreground font-semibold text-sm">{t.footer.email}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm truncate group-hover:text-primary transition-colors">
+                  <p className="text-muted-foreground text-xs truncate group-hover:text-primary transition-colors">
                     {copied ? t.footer.copied : t.hero.email}
                   </p>
                 </div>
@@ -73,7 +66,7 @@ export function Footer() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-muted/60 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border bg-secondary text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors cursor-pointer shrink-0"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'OK' : t.footer.clickToCopy}</span>
@@ -85,10 +78,10 @@ export function Footer() {
               href={t.hero.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors group"
+              className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/40 transition-colors group"
             >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="shrink-0 w-11 h-11 bg-muted rounded-xl flex items-center justify-center text-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="shrink-0 w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path
                       fillRule="evenodd"
@@ -99,7 +92,7 @@ export function Footer() {
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-foreground font-semibold text-sm">{t.footer.github}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm truncate">github.com/qulbiazz</p>
+                  <p className="text-muted-foreground text-xs truncate">github.com/qulbiazz</p>
                 </div>
               </div>
               <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
@@ -110,10 +103,10 @@ export function Footer() {
               href={t.hero.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/35 transition-colors group"
+              className="flex items-center justify-between gap-3 p-5 bg-card border border-border rounded-2xl hover:border-primary/40 transition-colors group"
             >
-              <div className="flex items-center gap-4 min-w-0">
-                <div className="shrink-0 w-11 h-11 bg-muted rounded-xl flex items-center justify-center text-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="shrink-0 w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors">
                   <svg
                     className="w-5 h-5"
                     viewBox="0 0 24 24"
@@ -131,22 +124,17 @@ export function Footer() {
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-foreground font-semibold text-sm">{t.footer.linkedin}</h3>
-                  <p className="text-muted-foreground text-xs sm:text-sm truncate">
-                    in/qulbikhutsiazzumi
-                  </p>
+                  <p className="text-muted-foreground text-xs truncate">in/qulbikhutsiazzumi</p>
                 </div>
               </div>
               <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
             </a>
           </div>
 
-          {/* Divider */}
-          <div className="h-px bg-border mb-8" />
-
-          {/* Bottom bar */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-muted-foreground">
+          {/* Bottom Bar */}
+          <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
             <p>{t.footer.rights}</p>
-            <p className="font-mono text-xs">Malang, East Java, Indonesia</p>
+            <p className="font-mono">{t.footer.builtWith}</p>
           </div>
         </motion.div>
       </div>

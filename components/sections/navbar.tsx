@@ -3,10 +3,10 @@
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { smoothScrollToId } from '@/lib/scroll-utils'
 import { usePortfolioContext } from '@/components/ui/portfolio-context'
-import { Sun, Moon, Menu, X } from 'lucide-react'
-import Image from 'next/image'
+import { Sun, Moon, Menu, X, Download, Terminal } from 'lucide-react'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -20,6 +20,7 @@ export function Navbar() {
   const { language, setLanguage, theme, setTheme, t } = usePortfolioContext()
 
   const navItems: { label: string; href: string }[] = [
+    { label: t.nav.home, href: 'hero' },
     { label: t.nav.about, href: 'about' },
     { label: t.nav.skills, href: 'skills' },
     { label: t.nav.projects, href: 'projects' },
@@ -65,7 +66,7 @@ export function Navbar() {
 
     window.addEventListener('scroll', handleScroll)
 
-    const sections = ['about', 'skills', 'projects', 'experience', 'contact']
+    const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact']
     const observers = isHome
       ? sections.map((id) => {
           const el = document.getElementById(id)
@@ -104,11 +105,11 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           scrolled || !isHome
-            ? 'backdrop-blur-xl bg-background/85 border-b border-border shadow-xs'
+            ? 'backdrop-blur-xl bg-background/90 border-b border-border shadow-xs'
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Brand */}
             <button
@@ -116,18 +117,11 @@ export function Navbar() {
               onClick={() => navigateToSection('hero')}
               className="flex items-center gap-2.5 cursor-pointer group shrink-0"
             >
-              <Image
-                src="/navbar-logo.png"
-                alt="Qulbi Logo"
-                width={34}
-                height={34}
-                className="h-8 w-8 object-contain rounded-lg"
-              />
-              <span
-                className="hidden sm:block font-bold text-base text-foreground group-hover:text-primary transition-colors"
-                style={{ fontFamily: 'var(--font-instrument-serif)', fontStyle: 'italic' }}
-              >
-                Qulbi.dev
+              <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <Terminal className="w-4 h-4" />
+              </div>
+              <span className="font-mono font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors">
+                qulbi<span className="text-primary">.dev</span>
               </span>
             </button>
 
@@ -157,7 +151,7 @@ export function Navbar() {
             </div>
 
             {/* Desktop Controls */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <div className="hidden lg:flex items-center gap-2.5 shrink-0">
               {/* Language Toggle */}
               <div className="relative flex items-center bg-muted border border-border p-1 rounded-full text-[11px] font-semibold select-none h-8 shrink-0">
                 <button
@@ -210,14 +204,14 @@ export function Navbar() {
                 {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
 
-              {/* CTA */}
-              <button
-                type="button"
-                onClick={() => navigateToSection('contact')}
-                className="px-4 py-2 bg-foreground text-background font-semibold rounded-full hover:opacity-85 transition-opacity cursor-pointer text-xs lg:text-sm shrink-0"
+              {/* Download CV */}
+              <Link
+                href="/cv"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity text-xs lg:text-sm shrink-0"
               >
-                {t.nav.cta}
-              </button>
+                <Download className="w-3.5 h-3.5" />
+                <span>{t.nav.cv}</span>
+              </Link>
             </div>
 
             {/* Mobile & Tablet Controls */}
@@ -269,20 +263,21 @@ export function Navbar() {
                     onClick={() => navigateToSection(item.href)}
                     className={`text-left px-4 py-3 rounded-xl font-medium transition-colors cursor-pointer ${
                       activeSection === item.href
-                        ? 'text-primary bg-primary/5'
+                        ? 'text-primary bg-primary/10'
                         : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}
                   >
                     {item.label}
                   </button>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => navigateToSection('contact')}
-                  className="mt-3 w-full py-3 bg-foreground text-background font-semibold rounded-xl text-center cursor-pointer"
+                <Link
+                  href="/cv"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-3 w-full py-3 bg-primary text-primary-foreground font-semibold rounded-xl text-center inline-flex items-center justify-center gap-2"
                 >
-                  {t.nav.cta}
-                </button>
+                  <Download className="w-4 h-4" />
+                  <span>{t.nav.cv}</span>
+                </Link>
               </div>
             </motion.div>
           )}

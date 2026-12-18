@@ -17,26 +17,26 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Qulbi Khutsi Azzumi — Frontend Developer & QA Enthusiast',
+  title: 'Qulbi Khutsi Azzumi — Software Engineer',
   description:
-    'Portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at State Polytechnic of Malang specializing in Frontend Web Development (ReactJS, Next.js, Tailwind CSS) and Software Quality Assurance (Manual Testing & Playwright).',
+    'Software Engineer portfolio of Qulbi Khutsi Azzumi, an Informatics Engineering student at Politeknik Negeri Malang building full-stack web & mobile applications, machine learning systems, and automated software testing.',
   generator: 'Next.js',
   icons: {
     icon: '/navbar-logo.png',
     apple: '/navbar-logo.png',
   },
   openGraph: {
-    title: 'Qulbi Khutsi Azzumi — Frontend Developer & QA Enthusiast',
+    title: 'Qulbi Khutsi Azzumi — Software Engineer',
     description:
-      'Building user-friendly web applications and ensuring software quality through structured testing.',
+      'Engineering Digital Solutions Through Code, Logic, and Innovation. Full-Stack Development, Machine Learning, and Software Quality Assurance.',
     type: 'website',
   },
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F9FAFB' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0D12' },
   ],
 }
 
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>

@@ -22,14 +22,14 @@ import { usePortfolioContext } from '@/components/ui/portfolio-context'
 import { buildPlainTextCv, getCvData, type CvTrack } from '@/lib/cv-data'
 
 const TRACK_ICONS: Record<CvTrack, React.ReactNode> = {
-  combined: <Layers className="w-3.5 h-3.5" />,
+  all: <Layers className="w-3.5 h-3.5" />,
+  fullstack: <Code2 className="w-3.5 h-3.5" />,
   qa: <ShieldCheck className="w-3.5 h-3.5" />,
-  frontend: <Code2 className="w-3.5 h-3.5" />,
 }
 
 export function CvPageClient() {
   const { language } = usePortfolioContext()
-  const [track, setTrack] = useState<CvTrack>('combined')
+  const [track, setTrack] = useState<CvTrack>('all')
   const [copiedText, setCopiedText] = useState(false)
 
   const cv = getCvData(language)
@@ -37,13 +37,13 @@ export function CvPageClient() {
 
   const filteredProjects = cv.projects.filter(
     (project) =>
-      track === 'combined' ||
+      track === 'all' ||
       project.track === 'both' ||
       project.track === track
   )
 
   const orderedSkills =
-    track === 'combined'
+    track === 'all'
       ? cv.skillGroups
       : [
           ...cv.skillGroups.filter((g) => g.track === track),
@@ -132,7 +132,7 @@ export function CvPageClient() {
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
-              {(['combined', 'qa', 'frontend'] as CvTrack[]).map((option) => {
+              {(['all', 'fullstack', 'qa'] as CvTrack[]).map((option) => {
                 const active = track === option
                 return (
                   <button
